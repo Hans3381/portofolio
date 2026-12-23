@@ -1,0 +1,78 @@
+{
+  "files": {
+    "code": [
+      "F:\\portofolio_web\\eslint.config.mjs",
+      "F:\\portofolio_web\\next.config.ts",
+      "F:\\portofolio_web\\package.json",
+      "F:\\portofolio_web\\skills-lock.json",
+      "F:\\portofolio_web\\src\\app\\globals.css",
+      "F:\\portofolio_web\\src\\app\\layout.tsx",
+      "F:\\portofolio_web\\src\\app\\not-found.tsx",
+      "F:\\portofolio_web\\src\\app\\page.tsx",
+      "F:\\portofolio_web\\src\\app\\projects\\[slug]\\page.tsx",
+      "F:\\portofolio_web\\src\\components\\atmosphere\\AtmosphereBeam.tsx",
+      "F:\\portofolio_web\\src\\components\\atmosphere\\GrainOverlay.tsx",
+      "F:\\portofolio_web\\src\\components\\dashboard\\ProjectDashboard.tsx",
+      "F:\\portofolio_web\\src\\components\\dashboard\\ProjectThreeShowcase.tsx",
+      "F:\\portofolio_web\\src\\components\\gate\\SnakeGate.tsx",
+      "F:\\portofolio_web\\src\\components\\hero\\HeroScrollParallax.tsx",
+      "F:\\portofolio_web\\src\\components\\hero\\HeroStage.tsx",
+      "F:\\portofolio_web\\src\\components\\hero\\InteractivePortraitStage.tsx",
+      "F:\\portofolio_web\\src\\components\\hero\\Topography.css",
+      "F:\\portofolio_web\\src\\components\\hero\\Topography.tsx",
+      "F:\\portofolio_web\\src\\components\\layout\\Footer.tsx",
+      "F:\\portofolio_web\\src\\components\\layout\\Header.tsx",
+      "F:\\portofolio_web\\src\\components\\ui\\SoftAurora.css",
+      "F:\\portofolio_web\\src\\components\\ui\\SoftAurora.tsx",
+      "F:\\portofolio_web\\src\\components\\ui\\SurrealPlaceholder.tsx",
+      "F:\\portofolio_web\\src\\data\\__tests__\\projects.test.ts",
+      "F:\\portofolio_web\\src\\data\\projects.ts",
+      "F:\\portofolio_web\\src\\lib\\__tests__\\snakeGame.test.ts",
+      "F:\\portofolio_web\\src\\lib\\snakeGame.ts",
+      "F:\\portofolio_web\\src\\types\\portfolio.ts",
+      "F:\\portofolio_web\\tsconfig.json",
+      "F:\\portofolio_web\\vitest.config.mts"
+    ],
+    "document": [
+      "F:\\portofolio_web\\AGENTS.md",
+      "F:\\portofolio_web\\README.md"
+    ],
+    "paper": [],
+    "image": [
+      "F:\\portofolio_web\\public\\file.svg",
+      "F:\\portofolio_web\\public\\globe.svg",
+      "F:\\portofolio_web\\public\\images\\raihan-portrait.jpg",
+      "F:\\portofolio_web\\public\\next.svg",
+      "F:\\portofolio_web\\public\\vercel.svg",
+      "F:\\portofolio_web\\public\\window.svg"
+    ],
+    "video": []
+  },
+  "total_files": 39,
+  "total_words": 24098,
+  "needs_graph": false,
+  "warning": "Corpus is ~24,098 words - fits in a single context window. You may not need a graph.",
+  "unclassified_warning": null,
+  "skipped_sensitive": [],
+  "unclassified": [
+    "F:\\portofolio_web\\.gitignore",
+    "F:\\portofolio_web\\.graphifyignore",
+    "F:\\portofolio_web\\src\\app\\favicon.ico"
+  ],
+  "walk_errors": [],
+  "ignored": [
+    "F:\\portofolio_web\\.agents\\",
+    "F:\\portofolio_web\\next-env.d.ts",
+    "F:\\portofolio_web\\tsconfig.tsbuildinfo"
+  ],
+  "pruned_noise_dirs": [
+    "F:\\portofolio_web\\.next\\",
+    "F:\\portofolio_web\\graphify-out\\",
+    "F:\\portofolio_web\\node_modules\\"
+  ],
+  "resolution_inputs": [
+    "F:\\portofolio_web\\package-lock.json"
+  ],
+  "graphifyignore_patterns": 27,
+  "scan_root": "F:\\portofolio_web"
+}

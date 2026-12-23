@@ -1,0 +1,266 @@
+{
+  "eslint.config.mjs": {
+    "mtime": 1797182258.0510993,
+    "seen": 1797842662.0691383,
+    "ast_hash": "2027c8a6fbe57de0487c701b954a3b70",
+    "semantic_hash": "2027c8a6fbe57de0487c701b954a3b70"
+  },
+  "next.config.ts": {
+    "mtime": 1797181459.3607416,
+    "seen": 1797842662.0691447,
+    "ast_hash": "59ace8843cd0f04a4328b2189aead87b",
+    "semantic_hash": "59ace8843cd0f04a4328b2189aead87b"
+  },
+  "package.json": {
+    "mtime": 1797839267.8257303,
+    "seen": 1797842662.0691478,
+    "ast_hash": "1b4bcc6e6cfc180e6c92fbf7ec98434c",
+    "semantic_hash": "1b4bcc6e6cfc180e6c92fbf7ec98434c"
+  },
+  "skills-lock.json": {
+    "mtime": 1797181977.034113,
+    "seen": 1797842662.0691497,
+    "ast_hash": "2332002ee25c9156c1bf7be3e54493d7",
+    "semantic_hash": "2332002ee25c9156c1bf7be3e54493d7"
+  },
+  "src/app/globals.css": {
+    "mtime": 1797841053.9854198,
+    "seen": 1797842662.0691512,
+    "ast_hash": "2f0031e7b6dd1f297a94e2f4dc3a38ff",
+    "semantic_hash": "2f0031e7b6dd1f297a94e2f4dc3a38ff"
+  },
+  "src/app/layout.tsx": {
+    "mtime": 1797853614.8782177,
+    "seen": 1797853728.0862222,
+    "ast_hash": "db4e4ae4d3d8f0e174f732d06548617e",
+    "semantic_hash": ""
+  },
+  "src/app/not-found.tsx": {
+    "mtime": 1797836256.9325962,
+    "seen": 1797842662.0691543,
+    "ast_hash": "542b7a0e10527648bd3b5004ca7c5062",
+    "semantic_hash": "542b7a0e10527648bd3b5004ca7c5062"
+  },
+  "src/app/page.tsx": {
+    "mtime": 1797853665.1223114,
+    "seen": 1797853728.0862303,
+    "ast_hash": "b0d1454e3d78f1bf39444fac4f802344",
+    "semantic_hash": ""
+  },
+  "src/app/projects/[slug]/page.tsx": {
+    "mtime": 1797853709.7412584,
+    "seen": 1797853728.0862339,
+    "ast_hash": "418b28209b791490362a021715aa7b96",
+    "semantic_hash": ""
+  },
+  "src/components/atmosphere/AtmosphereBeam.tsx": {
+    "mtime": 1797837992.2435708,
+    "seen": 1797842662.0691583,
+    "ast_hash": "80a2ed83e8e4f667d10a7b0cf5734590",
+    "semantic_hash": "80a2ed83e8e4f667d10a7b0cf5734590"
+  },
+  "src/components/atmosphere/GrainOverlay.tsx": {
+    "mtime": 1797182145.6980994,
+    "seen": 1797842662.06916,
+    "ast_hash": "0d8808c960077757397413052f9d9bbe",
+    "semantic_hash": "0d8808c960077757397413052f9d9bbe"
+  },
+  "src/components/dashboard/ProjectDashboard.tsx": {
+    "mtime": 1797845211.668228,
+    "seen": 1797849520.3860295,
+    "ast_hash": "a2221b1f50f29d72ca03093e62addb2d",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/ProjectThreeShowcase.tsx": {
+    "mtime": 1797853708.2887733,
+    "seen": 1797853728.0862474,
+    "ast_hash": "e0942220a997603b0d905f1b5a1072f8",
+    "semantic_hash": ""
+  },
+  "src/components/gate/SnakeGate.tsx": {
+    "mtime": 1797845490.935894,
+    "seen": 1797849520.3860328,
+    "ast_hash": "8dbfc65f8e6dcf1a4050530a5b741211",
+    "semantic_hash": ""
+  },
+  "src/components/hero/HeroScrollParallax.tsx": {
+    "mtime": 1797839320.2732496,
+    "seen": 1797842662.0691662,
+    "ast_hash": "442e30015d26626f7884fb4865647fcd",
+    "semantic_hash": "442e30015d26626f7884fb4865647fcd"
+  },
+  "src/components/hero/HeroStage.tsx": {
+    "mtime": 1797853663.3281412,
+    "seen": 1797853728.086257,
+    "ast_hash": "4f550941b8576e46efc4f8b851945118",
+    "semantic_hash": ""
+  },
+  "src/components/hero/InteractivePortraitStage.tsx": {
+    "mtime": 1797838023.1454787,
+    "seen": 1797842662.0691688,
+    "ast_hash": "f4bcf92f1e4206819005f0808572c55f",
+    "semantic_hash": "f4bcf92f1e4206819005f0808572c55f"
+  },
+  "src/components/hero/Topography.css": {
+    "mtime": 1797837166.4383807,
+    "seen": 1797842662.0691702,
+    "ast_hash": "c22496d2215fb0fc7e865d3c428d8a0e",
+    "semantic_hash": "c22496d2215fb0fc7e865d3c428d8a0e"
+  },
+  "src/components/hero/Topography.tsx": {
+    "mtime": 1797837273.231097,
+    "seen": 1797842662.0691717,
+    "ast_hash": "e33cd3875fb93c39d6806fd4987e5d90",
+    "semantic_hash": "e33cd3875fb93c39d6806fd4987e5d90"
+  },
+  "src/components/layout/Footer.tsx": {
+    "mtime": 1797853666.9669683,
+    "seen": 1797853728.086273,
+    "ast_hash": "893279f6795199aa76bef379e43987f4",
+    "semantic_hash": ""
+  },
+  "src/components/layout/Header.tsx": {
+    "mtime": 1797853898.4830878,
+    "seen": 1797853910.3689246,
+    "ast_hash": "22dd408a6f728873a82c55512ac52c0b",
+    "semantic_hash": ""
+  },
+  "src/components/ui/SoftAurora.css": {
+    "mtime": 1797839300.5853353,
+    "seen": 1797842662.0691764,
+    "ast_hash": "e49fccbee4487cf88550a9f0361c6925",
+    "semantic_hash": "e49fccbee4487cf88550a9f0361c6925"
+  },
+  "src/components/ui/SoftAurora.tsx": {
+    "mtime": 1797839966.0549974,
+    "seen": 1797842662.069178,
+    "ast_hash": "c3524de576ed95277dc1e20bfc514b77",
+    "semantic_hash": "c3524de576ed95277dc1e20bfc514b77"
+  },
+  "src/components/ui/SurrealPlaceholder.tsx": {
+    "mtime": 1797836211.8165617,
+    "seen": 1797842662.0691793,
+    "ast_hash": "b95a834b165afaa7ab5983236fe5a9b9",
+    "semantic_hash": "b95a834b165afaa7ab5983236fe5a9b9"
+  },
+  "src/data/__tests__/projects.test.ts": {
+    "mtime": 1797853722.3667529,
+    "seen": 1797853728.0862963,
+    "ast_hash": "fe0a14e0c5d5eaa744b03af5be3dc6db",
+    "semantic_hash": ""
+  },
+  "src/data/projects.ts": {
+    "mtime": 1797849479.8533554,
+    "seen": 1797849520.3860536,
+    "ast_hash": "bcc58f59c99c7f200c1cd555af605158",
+    "semantic_hash": ""
+  },
+  "src/lib/__tests__/snakeGame.test.ts": {
+    "mtime": 1797834994.437346,
+    "seen": 1797842662.0691843,
+    "ast_hash": "c168416f880c9831b6233c667ec6df24",
+    "semantic_hash": "c168416f880c9831b6233c667ec6df24"
+  },
+  "src/lib/snakeGame.ts": {
+    "mtime": 1797834994.4014769,
+    "seen": 1797842662.0691857,
+    "ast_hash": "0be8da526e7f1889227238e8bb486625",
+    "semantic_hash": "0be8da526e7f1889227238e8bb486625"
+  },
+  "src/types/portfolio.ts": {
+    "mtime": 1797849479.1754975,
+    "seen": 1797849520.386059,
+    "ast_hash": "a09e728da5f87b44ad868907009ca97a",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1797182258.3984313,
+    "seen": 1797842662.0691888,
+    "ast_hash": "9bc9d771ad4a0a867906b6e3b450393f",
+    "semantic_hash": "9bc9d771ad4a0a867906b6e3b450393f"
+  },
+  "vitest.config.mts": {
+    "mtime": 1797182212.4916744,
+    "seen": 1797842662.0691905,
+    "ast_hash": "45554a075e7aa380c921ce0457edcd7b",
+    "semantic_hash": "45554a075e7aa380c921ce0457edcd7b"
+  },
+  "AGENTS.md": {
+    "mtime": 1797255605.988866,
+    "seen": 1797849520.3860645,
+    "ast_hash": "52c86b72e163b3f31eb1ecba5472250d",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797181458.4177015,
+    "seen": 1797849520.3860662,
+    "ast_hash": "f15aaa42d5d299d091b1171097ea56ad",
+    "semantic_hash": ""
+  },
+  "public/file.svg": {
+    "mtime": 1797181458.600685,
+    "seen": 1797849520.3860676,
+    "ast_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71",
+    "semantic_hash": ""
+  },
+  "public/globe.svg": {
+    "mtime": 1797181458.633691,
+    "seen": 1797849520.3860693,
+    "ast_hash": "2aaafa6a49b6563925fe440891e32717",
+    "semantic_hash": ""
+  },
+  "public/images/raihan-portrait.jpg": {
+    "mtime": 1797837068.6868289,
+    "seen": 1797849520.3860707,
+    "ast_hash": "a2291a396b6f798f8f269ae69c521a7e",
+    "semantic_hash": ""
+  },
+  "public/next.svg": {
+    "mtime": 1797181458.672959,
+    "seen": 1797849520.3860724,
+    "ast_hash": "8e061864f388b47f33a1c3780831193e",
+    "semantic_hash": ""
+  },
+  "public/vercel.svg": {
+    "mtime": 1797181458.7063718,
+    "seen": 1797849520.3860736,
+    "ast_hash": "c0af2f507b369b085b35ef4bbe3bcf1e",
+    "semantic_hash": ""
+  },
+  "public/window.svg": {
+    "mtime": 1797181458.733367,
+    "seen": 1797849520.386075,
+    "ast_hash": "a2760511c65806022ad20adf74370ff3",
+    "semantic_hash": ""
+  },
+  "src/components/home/AboutSection.tsx": {
+    "mtime": 1797853743.524382,
+    "seen": 1797853746.3775656,
+    "ast_hash": "8136565cf0489d9488f681212833a0ac",
+    "semantic_hash": ""
+  },
+  "src/components/projects/ProjectDetailClient.tsx": {
+    "mtime": 1797853709.0035477,
+    "seen": 1797853728.0862794,
+    "ast_hash": "eab5cf410df27ce2c6d1f437f9bdc2fc",
+    "semantic_hash": ""
+  },
+  "src/context/LanguageContext.tsx": {
+    "mtime": 1797853596.609482,
+    "seen": 1797853728.086293,
+    "ast_hash": "d8554f7eebe31e7bde4052d8dd688946",
+    "semantic_hash": ""
+  },
+  "src/data/projectTranslations.ts": {
+    "mtime": 1797853597.5624433,
+    "seen": 1797853728.0862997,
+    "ast_hash": "41b4755a65e9a9f5bdde88ed58251a50",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1797839267.9037116,
+    "seen": 1797849520.3860767,
+    "ast_hash": "e60a5fc5809a4f31bda6ceca2f824474",
+    "semantic_hash": ""
+  }
+}

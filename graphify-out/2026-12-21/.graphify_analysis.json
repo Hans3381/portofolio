@@ -1,0 +1,414 @@
+{
+  "communities": {
+    "0": [
+      "ref:stylesheet:src/components/hero/Topography.css",
+      "src_components_hero_topography",
+      "src_components_hero_topography_cameraframe",
+      "src_components_hero_topography_clamp",
+      "src_components_hero_topography_compile",
+      "src_components_hero_topography_corner",
+      "src_components_hero_topography_directions",
+      "src_components_hero_topography_finedetail",
+      "src_components_hero_topography_hitpoint",
+      "src_components_hero_topography_hover_effects",
+      "src_components_hero_topography_lattice",
+      "src_components_hero_topography_lens",
+      "src_components_hero_topography_link",
+      "src_components_hero_topography_marker_styles",
+      "src_components_hero_topography_noise",
+      "src_components_hero_topography_normalizedsettings",
+      "src_components_hero_topography_orient",
+      "src_components_hero_topography_programentry",
+      "src_components_hero_topography_relief",
+      "src_components_hero_topography_rendertarget",
+      "src_components_hero_topography_resolve",
+      "src_components_hero_topography_sculpttarget",
+      "src_components_hero_topography_smoother",
+      "src_components_hero_topography_sun",
+      "src_components_hero_topography_terrainfragment",
+      "src_components_hero_topography_terrainvertex",
+      "src_components_hero_topography_topography",
+      "src_components_hero_topography_topography_wake",
+      "src_components_hero_topography_topographyclickeffect",
+      "src_components_hero_topography_topographydirection",
+      "src_components_hero_topography_topographyhovereffect",
+      "src_components_hero_topography_topographymarkers",
+      "src_components_hero_topography_topographyprops",
+      "src_components_hero_topography_torgb",
+      "src_components_hero_topography_viewprojection"
+    ],
+    "1": [
+      "src_components_gate_snakegate",
+      "src_components_gate_snakegate_column_left_percents",
+      "src_components_gate_snakegate_grid_tiles",
+      "src_components_gate_snakegate_gridtile",
+      "src_components_gate_snakegate_playfield_cells",
+      "src_components_gate_snakegate_revealstage",
+      "src_components_gate_snakegate_row_top_percents",
+      "src_components_gate_snakegate_snakegate",
+      "src_lib_snakegame",
+      "src_lib_snakegame_advancehead",
+      "src_lib_snakegame_columnnumber",
+      "src_lib_snakegame_columnvisualstate",
+      "src_lib_snakegame_createinitialsnakestate",
+      "src_lib_snakegame_direction",
+      "src_lib_snakegame_gamephase",
+      "src_lib_snakegame_getactivecolumnsatelapsedms",
+      "src_lib_snakegame_getcolumndelayms",
+      "src_lib_snakegame_getlinearcolumnstate",
+      "src_lib_snakegame_grid_columns",
+      "src_lib_snakegame_grid_rows",
+      "src_lib_snakegame_gridpoint",
+      "src_lib_snakegame_initial_food",
+      "src_lib_snakegame_initial_snake",
+      "src_lib_snakegame_isoppositedirection",
+      "src_lib_snakegame_queuedirection",
+      "src_lib_snakegame_snakegamestate",
+      "src_lib_snakegame_spawnfood",
+      "src_lib_snakegame_stepsnake",
+      "src_lib_snakegame_target_food_count",
+      "src_lib_snakegame_wave_column_duration_ms",
+      "src_lib_snakegame_wave_column_stagger_ms",
+      "src_lib_snakegame_wave_sequence",
+      "src_lib_snakegame_wave_total_duration_ms",
+      "src_lib_tests_snakegame_test"
+    ],
+    "2": [
+      "eslint_config",
+      "eslint_config_eslintconfig",
+      "package",
+      "package_devdependencies",
+      "package_devdependencies_eslint",
+      "package_devdependencies_eslint_config_next",
+      "package_devdependencies_tailwindcss",
+      "package_devdependencies_tailwindcss_turbopack",
+      "package_devdependencies_types_node",
+      "package_devdependencies_types_react",
+      "package_devdependencies_types_react_dom",
+      "package_devdependencies_types_three",
+      "package_devdependencies_typescript",
+      "package_devdependencies_vitest",
+      "package_name",
+      "package_private",
+      "package_version",
+      "ref_eslint",
+      "ref_eslint_config_next",
+      "ref_node_url",
+      "ref_tailwindcss",
+      "ref_tailwindcss_turbopack",
+      "ref_types_node",
+      "ref_types_react",
+      "ref_types_react_dom",
+      "ref_types_three",
+      "ref_typescript",
+      "ref_vitest",
+      "vitest_config"
+    ],
+    "3": [
+      "src_app_page",
+      "src_app_page_homepage",
+      "src_app_projects_slug_page",
+      "src_app_projects_slug_page_generatemetadata",
+      "src_app_projects_slug_page_generatestaticparams",
+      "src_app_projects_slug_page_projectcasenumber",
+      "src_app_projects_slug_page_projectdetailcontent",
+      "src_app_projects_slug_page_projectdetailpage",
+      "src_app_projects_slug_page_projectdetailpageprops",
+      "src_app_projects_slug_page_projectdetailskeleton",
+      "src_components_dashboard_projectdashboard",
+      "src_components_dashboard_projectdashboard_projectdashboard",
+      "src_components_hero_heroscrollparallax",
+      "src_components_hero_heroscrollparallax_heroscrollparallax",
+      "src_components_hero_herostage_herostage",
+      "src_components_hero_herostage_herostage_handlepointerleave_1dbe939e6387",
+      "src_components_hero_herostage_herostage_handlepointermove_34f19bfb1e66",
+      "src_data_projects",
+      "src_data_projects_categoryfilter",
+      "src_data_projects_filterprojectsbycategory",
+      "src_data_projects_getadjacentprojects",
+      "src_data_projects_getallprojects",
+      "src_data_projects_getcategorycounts",
+      "src_data_projects_getprojectbyslug",
+      "src_data_projects_project_categories",
+      "src_data_projects_projects",
+      "src_data_tests_projects_test"
+    ],
+    "4": [
+      "next_config",
+      "next_config_nextconfig",
+      "package_dependencies",
+      "package_dependencies_lucide_react",
+      "package_dependencies_next",
+      "package_dependencies_react",
+      "package_dependencies_react_dom",
+      "ref_lucide_react",
+      "ref_next",
+      "ref_react",
+      "ref_react_dom",
+      "src_app_not_found",
+      "src_app_not_found_notfound",
+      "src_components_hero_herostage",
+      "src_components_hero_interactiveportraitstage",
+      "src_components_hero_interactiveportraitstage_buildcutoutmask",
+      "src_components_hero_interactiveportraitstage_buildcutoutmask_isstudiobackground_714d97e2d626",
+      "src_components_hero_interactiveportraitstage_buildcutoutmask_trypush_42fd46f04bb7",
+      "src_components_hero_interactiveportraitstage_drawcutoutphoto",
+      "src_components_hero_interactiveportraitstage_drawhologramtopography",
+      "src_components_hero_interactiveportraitstage_interactiveportraitstage",
+      "src_components_hero_interactiveportraitstage_interactiveportraitstageprops",
+      "src_components_hero_interactiveportraitstage_maskresult"
+    ],
+    "5": [
+      "src_components_layout_footer",
+      "src_components_layout_footer_footer",
+      "src_components_layout_footer_footer_scrolltotop_b7979e11ac66",
+      "src_components_layout_footer_instagrammark",
+      "src_components_layout_footer_linkedinmark",
+      "src_components_layout_footer_rendersocialicon",
+      "src_components_layout_footer_social_links",
+      "src_components_ui_surrealplaceholder",
+      "src_components_ui_surrealplaceholder_aspect_classes",
+      "src_components_ui_surrealplaceholder_rendermodernartwork",
+      "src_components_ui_surrealplaceholder_surrealplaceholder",
+      "src_components_ui_surrealplaceholder_surrealplaceholderprops",
+      "src_types_portfolio",
+      "src_types_portfolio_aspectvariant",
+      "src_types_portfolio_projectcategory",
+      "src_types_portfolio_projectchapter",
+      "src_types_portfolio_projectgalleryframe",
+      "src_types_portfolio_sociallink",
+      "src_types_portfolio_socialplatform",
+      "src_types_portfolio_surrealmotif"
+    ],
+    "6": [
+      "tsconfig",
+      "tsconfig_compileroptions",
+      "tsconfig_compileroptions_allowjs",
+      "tsconfig_compileroptions_esmoduleinterop",
+      "tsconfig_compileroptions_incremental",
+      "tsconfig_compileroptions_isolatedmodules",
+      "tsconfig_compileroptions_jsx",
+      "tsconfig_compileroptions_lib",
+      "tsconfig_compileroptions_module",
+      "tsconfig_compileroptions_moduleresolution",
+      "tsconfig_compileroptions_noemit",
+      "tsconfig_compileroptions_paths",
+      "tsconfig_compileroptions_plugins",
+      "tsconfig_compileroptions_resolvejsonmodule",
+      "tsconfig_compileroptions_skiplibcheck",
+      "tsconfig_compileroptions_strict",
+      "tsconfig_compileroptions_target",
+      "tsconfig_exclude",
+      "tsconfig_include"
+    ],
+    "7": [
+      "ref:stylesheet:src/app/globals.css",
+      "src_app_layout",
+      "src_app_layout_inter",
+      "src_app_layout_jetbrainsmono",
+      "src_app_layout_metadata",
+      "src_app_layout_rootlayout",
+      "src_app_layout_spacegrotesk",
+      "src_components_atmosphere_atmospherebeam",
+      "src_components_atmosphere_atmospherebeam_atmospherebeam",
+      "src_components_atmosphere_grainoverlay",
+      "src_components_atmosphere_grainoverlay_grainoverlay",
+      "src_components_layout_header",
+      "src_components_layout_header_header"
+    ],
+    "8": [
+      "package_dependencies_three",
+      "ref_three",
+      "src_components_dashboard_projectthreeshowcase",
+      "src_components_dashboard_projectthreeshowcase_createprojectcardtexture",
+      "src_components_dashboard_projectthreeshowcase_drawmotifpattern",
+      "src_components_dashboard_projectthreeshowcase_projectthreeshowcase",
+      "src_components_dashboard_projectthreeshowcase_projectthreeshowcase_scrolltoproject_dc070b48ad7a",
+      "src_components_dashboard_projectthreeshowcase_projectthreeshowcaseprops",
+      "src_components_dashboard_projectthreeshowcase_wrapindex",
+      "src_data_projects_adjacentprojects",
+      "src_types_portfolio_project"
+    ],
+    "9": [
+      "ref:stylesheet:src/components/ui/SoftAurora.css",
+      "src_components_ui_softaurora",
+      "src_components_ui_softaurora_clamp",
+      "src_components_ui_softaurora_compile",
+      "src_components_ui_softaurora_link",
+      "src_components_ui_softaurora_normalizedaurorasettings",
+      "src_components_ui_softaurora_parsecolor",
+      "src_components_ui_softaurora_programinfo",
+      "src_components_ui_softaurora_smoother",
+      "src_components_ui_softaurora_softaurora",
+      "src_components_ui_softaurora_softauroraprops"
+    ],
+    "10": [
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_dev",
+      "package_scripts_lint",
+      "package_scripts_start",
+      "package_scripts_test",
+      "package_scripts_typecheck"
+    ]
+  },
+  "cohesion": {
+    "0": 0.0907563025210084,
+    "1": 0.11586452762923351,
+    "2": 0.0960591133004926,
+    "3": 0.1623931623931624,
+    "4": 0.1225296442687747,
+    "5": 0.15263157894736842,
+    "6": 0.10526315789473684,
+    "7": 0.23076923076923078,
+    "8": 0.2727272727272727,
+    "9": 0.3090909090909091,
+    "10": 0.2857142857142857
+  },
+  "gods": [
+    {
+      "id": "src_components_hero_topography_topography",
+      "label": "Topography()",
+      "degree": 16
+    },
+    {
+      "id": "tsconfig_compileroptions",
+      "label": "compilerOptions",
+      "degree": 16
+    },
+    {
+      "id": "src_data_projects_getallprojects",
+      "label": "getAllProjects()",
+      "degree": 12
+    },
+    {
+      "id": "ref_react",
+      "label": "react",
+      "degree": 11
+    },
+    {
+      "id": "ref_next",
+      "label": "next",
+      "degree": 10
+    },
+    {
+      "id": "src_lib_snakegame_stepsnake",
+      "label": "stepSnake()",
+      "degree": 8
+    },
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "degree": 7
+    },
+    {
+      "id": "ref_lucide_react",
+      "label": "lucide-react",
+      "degree": 7
+    },
+    {
+      "id": "src_components_gate_snakegate_snakegate",
+      "label": "SnakeGate()",
+      "degree": 7
+    },
+    {
+      "id": "src_components_hero_herostage_herostage",
+      "label": "HeroStage()",
+      "degree": 7
+    }
+  ],
+  "surprises": [
+    {
+      "source": "RootLayout()",
+      "target": "SnakeGate()",
+      "source_files": [
+        "src/app/layout.tsx",
+        "src/components/gate/SnakeGate.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "RootLayout()",
+      "target": "Footer()",
+      "source_files": [
+        "src/app/layout.tsx",
+        "src/components/layout/Footer.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "generateStaticParams()",
+      "target": "getAllProjects()",
+      "source_files": [
+        "src/app/projects/[slug]/page.tsx",
+        "src/data/projects.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "peripheral node `generateStaticParams()` unexpectedly reaches hub `getAllProjects()`"
+    },
+    {
+      "source": "generateMetadata()",
+      "target": "getProjectBySlug()",
+      "source_files": [
+        "src/app/projects/[slug]/page.tsx",
+        "src/data/projects.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "peripheral node `generateMetadata()` unexpectedly reaches hub `getProjectBySlug()`"
+    },
+    {
+      "source": "ProjectDetailContent()",
+      "target": "SurrealPlaceholder()",
+      "source_files": [
+        "src/app/projects/[slug]/page.tsx",
+        "src/components/ui/SurrealPlaceholder.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `react` connect `Community 4` to `Community 0`, `Community 1`, `Community 2`, `Community 3`, `Community 7`, `Community 8`, `Community 9`?",
+      "why": "High betweenness centrality (0.403) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Community 0` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.0907563025210084 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `next` connect `Community 4` to `Community 2`, `Community 3`, `Community 5`, `Community 7`, `Community 8`?",
+      "why": "High betweenness centrality (0.106) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Community 1` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.11586452762923351 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `vitest` connect `Community 2` to `Community 1`, `Community 3`?",
+      "why": "High betweenness centrality (0.057) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Community 2` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.0960591133004926 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Community 4` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.1225296442687747 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

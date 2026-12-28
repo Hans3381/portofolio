@@ -38,24 +38,33 @@ export async function generateMetadata({
 
 function ProjectDetailSkeleton() {
   return (
-    <div
-      aria-hidden="true"
-      className="mx-auto max-w-7xl px-6 pb-16 pt-24 sm:px-10 sm:pt-28 lg:px-14"
-    >
-      <div className="h-3 w-32 animate-pulse rounded bg-white/10" />
-      <div className="mt-5 h-14 w-3/4 max-w-xl animate-pulse rounded bg-white/15 sm:h-16" />
-      <div className="mt-6 h-5 w-full max-w-2xl animate-pulse rounded bg-white/10" />
-
-      <div className="mt-12 grid grid-cols-1 gap-6 rounded-xl border border-white/12 bg-[#111115] p-6 md:grid-cols-3">
-        {Array.from({ length: 3 }, (_, index) => (
-          <div key={index} className="space-y-2.5">
-            <div className="h-2.5 w-16 animate-pulse rounded bg-white/10" />
-            <div className="h-4 w-28 animate-pulse rounded bg-white/15" />
-          </div>
-        ))}
+    <div aria-hidden="true">
+      <div className="relative flex min-h-[100svh] w-full flex-col justify-between bg-[#030304]">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 pt-24 sm:px-10 sm:pt-28 lg:px-14">
+          <div className="h-3 w-28 animate-pulse bg-white/10" />
+        </div>
+        <div className="mx-auto w-full max-w-7xl px-6 pb-12 sm:px-10 sm:pb-16 lg:px-14">
+          <div className="h-16 w-3/4 max-w-2xl animate-pulse bg-white/15 sm:h-20" />
+        </div>
       </div>
 
-      <div className="mt-12 aspect-[16/10] w-full animate-pulse rounded-xl border border-white/12 bg-[#111115]" />
+      <div className="mx-auto max-w-7xl px-6 pb-16 sm:px-10 lg:px-14">
+        <div className="border-b border-white/12">
+          <div className="grid grid-cols-1 gap-8 py-8 md:grid-cols-12">
+            <div className="space-y-2 md:col-span-3">
+              <div className="h-2.5 w-10 animate-pulse bg-white/10" />
+              <div className="h-4 w-16 animate-pulse bg-white/15" />
+            </div>
+            <div className="space-y-2 md:col-span-9">
+              <div className="h-2.5 w-12 animate-pulse bg-white/10" />
+              <div className="h-4 w-48 animate-pulse bg-white/15" />
+            </div>
+          </div>
+          <div className="border-t border-white/10 py-8">
+            <div className="h-8 w-full animate-pulse bg-white/10" />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -69,13 +78,11 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
   }
 
   const adjacent = getAdjacentProjects(project.slug);
-  const totalLabel = String(getAllProjects().length).padStart(2, "0");
 
   return (
     <ProjectDetailClient
       project={project}
       adjacent={adjacent}
-      totalLabel={totalLabel}
     />
   );
 }

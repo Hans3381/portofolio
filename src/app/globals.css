@@ -79,6 +79,169 @@ body {
   animation-delay: 200ms;
 }
 
+/* SnakeGate -> Hero: Fade & Sweep transition */
+@keyframes gateFadeSweepVeil {
+  0% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.96;
+  }
+  100% {
+    clip-path: inset(0% 0% 0% 100%);
+    opacity: 0.15;
+  }
+}
+
+@keyframes gateSweepBeamMove {
+  0% {
+    transform: translate3d(0%, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes gateBoardFadeOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0) scale(1.025);
+    filter: blur(6px);
+  }
+}
+
+.gate-fade-sweep-veil {
+  animation: gateFadeSweepVeil 1200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: clip-path, opacity;
+}
+
+.gate-sweep-beam {
+  animation: gateSweepBeamMove 1200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.gate-board-fade-out {
+  animation: gateBoardFadeOut 620ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: opacity, transform, filter;
+}
+
+/* Project Tech & Tools running marquee */
+@keyframes techMarqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tech-marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+.tech-marquee-track {
+  animation: techMarqueeScroll var(--tech-marquee-duration, 26s) linear infinite;
+  will-change: transform;
+}
+
+.tech-marquee:hover .tech-marquee-track,
+.tech-marquee:focus-within .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Project Detail: Diagonal clip-reveal transition */
+@keyframes diagonalClipShutter {
+  0% {
+    clip-path: polygon(0% 0%, 140% 0%, 112% 100%, -28% 100%);
+  }
+  100% {
+    clip-path: polygon(132% 0%, 160% 0%, 132% 100%, 104% 100%);
+  }
+}
+
+@keyframes diagonalClipBlade {
+  0% {
+    clip-path: polygon(-0.6% 0%, 0.4% 0%, -27.6% 100%, -28.6% 100%);
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.85;
+  }
+  100% {
+    clip-path: polygon(131.4% 0%, 132.4% 0%, 104.4% 100%, 103.4% 100%);
+    opacity: 0;
+  }
+}
+
+@keyframes diagonalClipHeroFrame {
+  0% {
+    clip-path: polygon(0% 0%, 0% 0%, -26% 100%, -26% 100%);
+    opacity: 0.45;
+  }
+  100% {
+    clip-path: polygon(0% 0%, 130% 0%, 104% 100%, 0% 100%);
+    opacity: 1;
+  }
+}
+
+@keyframes diagonalClipContentLift {
+  0% {
+    opacity: 0.01;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.diagonal-clip-shutter {
+  animation: diagonalClipShutter 880ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  will-change: clip-path;
+}
+
+.diagonal-clip-blade {
+  animation: diagonalClipBlade 880ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  will-change: clip-path, opacity;
+}
+
+.diagonal-clip-hero {
+  animation: diagonalClipHeroFrame 760ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  will-change: clip-path, opacity;
+}
+
+.diagonal-clip-content {
+  animation: diagonalClipContentLift 640ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  will-change: opacity, transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -87,9 +250,29 @@ body {
   .reveal-editorial,
   .reveal-delay-1,
   .reveal-delay-2,
-  .reveal-delay-3 {
+  .reveal-delay-3,
+  .gate-fade-sweep-veil,
+  .gate-sweep-beam,
+  .gate-board-fade-out,
+  .diagonal-clip-shutter,
+  .diagonal-clip-blade,
+  .diagonal-clip-hero,
+  .diagonal-clip-content {
     animation: none;
     opacity: 1;
     transform: none;
+    clip-path: none;
+    filter: none;
+  }
+
+  .tech-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .tech-marquee-mask {
+    mask-image: none;
+    -webkit-mask-image: none;
   }
 }

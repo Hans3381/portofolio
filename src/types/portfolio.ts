@@ -52,6 +52,7 @@ export interface Project {
   readonly summary: string;
   readonly heroMotif: SurrealMotif;
   readonly heroImageSrc?: string;
+  readonly heroAspect?: AspectVariant;
   readonly heroFigureLabel: string;
   readonly chapters: readonly [ProjectChapter, ...ProjectChapter[]];
   readonly gallery: readonly [ProjectGalleryFrame, ...ProjectGalleryFrame[]];

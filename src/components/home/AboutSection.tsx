@@ -1,6 +1,6 @@
 "use client";
 
-import BlurText from "@/components/effects/BlurText";
+import { ScrollLyricReveal } from "@/components/projects/ScrollLyricReveal";
 import { useLanguage } from "@/context/LanguageContext";
 
 const ABOUT_COPY = {
@@ -22,38 +22,26 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-14"
+      className="mx-auto max-w-7xl px-6 py-24 sm:px-10 sm:py-32 lg:px-14"
     >
-      <h2
-        id="about-heading"
-        className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"
-      >
-        <BlurText
-          key={`${locale}-about-heading`}
-          text={copy.heading}
-          effect="blur"
-          animateBy="words"
-          direction="top"
-          delay={70}
-          stepDuration={0.35}
-          blur={8}
-          distance={18}
-        />
-      </h2>
+      <div className="grid grid-cols-1 gap-8 border-t border-white/12 pt-12 lg:grid-cols-12 lg:gap-12 lg:pt-16">
+        <div className="lg:sticky lg:top-28 lg:col-span-3 lg:self-start">
+          <h2
+            id="about-heading"
+            className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"
+          >
+            {copy.heading}
+          </h2>
+        </div>
 
-      <div className="mt-8 max-w-4xl rounded-2xl border border-white/12 bg-[#0B0B0E] p-8 sm:p-12">
-        <BlurText
-          key={`${locale}-about-bio`}
-          text={copy.bio}
-          effect="blur"
-          animateBy="words"
-          direction="top"
-          delay={16}
-          stepDuration={0.32}
-          blur={7}
-          distance={16}
-          className="text-base leading-relaxed text-zinc-200 sm:text-lg"
-        />
+        <div className="lg:col-span-9">
+          <ScrollLyricReveal
+            key={`${locale}-about-bio`}
+            text={copy.bio}
+            variant="embedded"
+            textClassName="font-display text-2xl font-medium leading-[1.32] tracking-[-0.02em] text-white sm:text-3xl md:text-[2.15rem] lg:text-[2.45rem]"
+          />
+        </div>
       </div>
     </section>
   );

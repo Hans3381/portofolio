@@ -6,20 +6,18 @@ import {
   createInitialSnakeState,
   type Direction,
   FOOD_SIZE,
-  getColumnDelayMs,
   GRID_COLUMNS,
   GRID_ROWS,
   queueDirection,
   type SnakeGameState,
   stepSnake,
-  WAVE_COLUMN_DURATION_MS,
-  WAVE_TOTAL_DURATION_MS,
 } from "@/lib/snakeGame";
 
 const TICK_INTERVAL_MS = 135;
-const UNBLUR_DURATION_MS = 1000;
+const UNBLUR_DURATION_MS = 600;
+const FADE_SWEEP_DURATION_MS = 1200;
 
-type RevealStage = "playing" | "unblurring" | "wave" | "done";
+type RevealStage = "playing" | "unblurring" | "sweeping" | "done";
 
 interface GridTile {
   readonly id: string;
@@ -142,18 +140,23 @@ export function SnakeGate() {
 
   useEffect(() => {
     if (revealStage === "unblurring") {
-      const timer = window.setTimeout(() => {
-        setRevealStage("wave");
-      }, UNBLUR_DURATION_MS);
+      const reduceMotion =
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+      const timer = window.setTimeout(
+        () => {
+          setRevealStage(reduceMotion ? "done" : "sweeping");
+        },
+        reduceMotion ? 120 : UNBLUR_DURATION_MS,
+      );
       return () => {
         window.clearTimeout(timer);
       };
     }
 
-    if (revealStage === "wave") {
+    if (revealStage === "sweeping") {
       const timer = window.setTimeout(() => {
         setRevealStage("done");
-      }, WAVE_TOTAL_DURATION_MS + 100);
+      }, FADE_SWEEP_DURATION_MS + 80);
       return () => {
         window.clearTimeout(timer);
       };
@@ -167,7 +170,7 @@ export function SnakeGate() {
   }
 
   const isBlurred = revealStage === "playing";
-  const isWave = revealStage === "wave";
+  const isSweeping = revealStage === "sweeping";
 
   return (
     <div
@@ -177,16 +180,28 @@ export function SnakeGate() {
       data-phase={gameState.phase}
       data-reveal-stage={revealStage}
       data-foods-eaten={gameState.foodsEaten}
-      style={{
-        backgroundColor: isWave ? "rgba(41, 47, 54, 0)" : "rgba(41, 47, 54, 1)",
-        transitionProperty: "background-color",
-        transitionDuration: isWave ? `${WAVE_TOTAL_DURATION_MS}ms` : "0ms",
-        transitionTimingFunction: "linear",
-      }}
       className={`fixed inset-0 z-50 overflow-hidden ${
-        isWave ? "pointer-events-none" : ""
+        isSweeping ? "pointer-events-none" : "bg-[#292F36]"
       }`}
     >
+      {/* Fade & Sweep shutter unveiling the Hero stage left-to-right */}
+      {isSweeping ? (
+        <>
+          <div
+            aria-hidden="true"
+            data-testid="gate-fade-sweep-veil"
+            className="gate-fade-sweep-veil pointer-events-none fixed inset-0 z-20 bg-[#030304]"
+          />
+          <div
+            aria-hidden="true"
+            className="gate-sweep-beam pointer-events-none fixed inset-0 z-30"
+          >
+            <div className="absolute inset-y-0 -left-32 w-32 bg-gradient-to-r from-transparent via-[#4ECDC4]/18 to-[#4ECDC4]/45" />
+            <div className="absolute inset-y-0 left-0 w-[2px] bg-gradient-to-b from-transparent via-[#4ECDC4] to-transparent shadow-[0_0_24px_rgba(78,205,196,0.75)]" />
+          </div>
+        </>
+      ) : null}
+
       {/* FigCraft Group 2: 4 columns x 3 rows white rectangles */}
       <div
         aria-hidden="true"
@@ -197,34 +212,27 @@ export function SnakeGate() {
           transitionTimingFunction: "linear",
         }}
         className={`pointer-events-none absolute inset-0 ${
-          isBlurred ? "blur-[10px]" : "blur-0"
+          isSweeping
+            ? "gate-board-fade-out z-20"
+            : isBlurred
+              ? "blur-[10px]"
+              : "blur-0"
         }`}
       >
-        {GRID_TILES.map((tile) => {
-          const delayMs = isWave ? getColumnDelayMs(tile.col) : 0;
-          return (
-            <div
-              key={tile.id}
-              data-col={tile.col}
-              data-row={tile.row}
-              style={{
-                left: `${tile.left}%`,
-                top: tile.top,
-                width: `${tile.width}%`,
-                height: tile.height,
-                transformOrigin: "right center",
-                transform: isWave ? "scaleX(0)" : "scaleX(1)",
-                opacity: isWave ? 0 : 1,
-                transitionProperty: "transform, opacity",
-                transitionDuration: isWave ? `${WAVE_COLUMN_DURATION_MS}ms` : "0ms",
-                transitionTimingFunction: "linear",
-                transitionDelay: `${delayMs}ms`,
-                willChange: "transform, opacity",
-              }}
-              className="absolute rounded-[20px] bg-white"
-            />
-          );
-        })}
+        {GRID_TILES.map((tile) => (
+          <div
+            key={tile.id}
+            data-col={tile.col}
+            data-row={tile.row}
+            style={{
+              left: `${tile.left}%`,
+              top: tile.top,
+              width: `${tile.width}%`,
+              height: tile.height,
+            }}
+            className="absolute rounded-[20px] bg-white"
+          />
+        ))}
       </div>
 
       {/* FigCraft Group 3: exact bounds of the 2 middle rectangles (col 2 & col 3, row 1) */}
@@ -255,13 +263,10 @@ export function SnakeGate() {
           top: "33.91%",
           width: "49.4%",
           height: "32.18%",
-          opacity: isWave ? 0 : 1,
-          transitionProperty: "opacity",
-          transitionDuration: isWave ? `${WAVE_COLUMN_DURATION_MS}ms` : "0ms",
-          transitionTimingFunction: "linear",
-          transitionDelay: isWave ? `${getColumnDelayMs(2)}ms` : "0ms",
         }}
-        className="absolute z-10 overflow-hidden rounded-[20px] border-[5px] border-black bg-white shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] sm:border-[7px]"
+        className={`absolute overflow-hidden rounded-[20px] border-[5px] border-black bg-white shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] sm:border-[7px] ${
+          isSweeping ? "gate-board-fade-out z-20" : "z-10"
+        }`}
       >
         <div
           className="relative grid h-full w-full p-2 sm:p-3"

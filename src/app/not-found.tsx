@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <section className="mx-auto flex max-w-4xl flex-col items-start px-6 py-28 sm:px-10 lg:px-14">
       <BlurText
-        text="404 // NOT FOUND"
+        text="404 NOT FOUND"
         effect="blur"
         animateBy="words"
         direction="top"

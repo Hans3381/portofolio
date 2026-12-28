@@ -186,19 +186,11 @@ function drawCardContent(
     ctx.globalAlpha = 0.35;
     drawMotifPattern(ctx, project.heroMotif, w, h);
     ctx.restore();
-
-    ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
-    ctx.font = "700 132px sans-serif";
-    ctx.fillText(project.indexLabel, 36, 152);
   }
 
   ctx.strokeStyle = "rgba(78, 205, 196, 0.68)";
   ctx.lineWidth = 3;
   ctx.strokeRect(2, 2, w - 4, h - 4);
-
-  ctx.fillStyle = "#4ECDC4";
-  ctx.font = "600 20px monospace";
-  ctx.fillText(project.indexLabel, 44, 60);
 
   ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
   ctx.font = "500 20px monospace";

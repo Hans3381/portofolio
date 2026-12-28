@@ -12,6 +12,7 @@ interface LocalizedChapterOverride {
 }
 
 interface LocalizedProjectOverride {
+  readonly year?: string;
   readonly subtitle: string;
   readonly role: string;
   readonly meta?: string;
@@ -83,295 +84,236 @@ const INDONESIAN_PROJECT_COPY: Readonly<Record<string, LocalizedProjectOverride>
     gallery: [
       "Tata letak majalah otomotif mode gelap minimalis dengan grid editorial Swiss.",
       "Efek blur sinematik, hover scramble teks, dan aksen gerak spasial 3D.",
-      "Stack server rumah headless Debian Trixie dengan Docker, Nginx, dan Cloudflare Tunnel.",
     ],
   },
   niskala: {
-    subtitle: "Petualangan survival horror bernuansa budaya yang terinspirasi dari kisah Ramayana.",
-    role: "Pemodelan 3D, Pengembangan Lingkungan & Implementasi Blueprint",
-    meta: "Pengembangan Gim · Unreal Engine 5",
+    year: "Mar – Jul 2026",
+    subtitle:
+      "Niskala: The Chosen Bloodline adalah gim 3D survival-horror action-adventure di Unreal Engine 5 yang mengangkat budaya Jawa dan epos Ramayana, mengubah literasi Aksara Jawa serta kisah Wayang menjadi teka-teki lingkungan yang atmosferik dalam empat chapter.",
+    role: "3D, Lingkungan & Blueprints",
+    meta: "Pengembangan Gim · KMIPN VIII 2026 · Tim Triad",
     summary:
-      "Niskala adalah gim petualangan survival horror 3D pemain tunggal yang terinspirasi dari wiracarita Ramayana dan warisan budaya Jawa. Pemain menjelajahi alam supranatural melalui tantangan lingkungan, teka-teki budaya, dan pertemuan berbahaya.",
+      "Niskala: The Chosen Bloodline adalah gim 3D survival-horror action-adventure di Unreal Engine 5 yang mengangkat budaya Jawa dan epos Ramayana, mengubah literasi Aksara Jawa serta kisah Wayang menjadi teka-teki lingkungan yang atmosferik dalam empat chapter.",
     chapters: [
       {
         heading: "Ringkasan",
-        body: "Niskala mengangkat warisan budaya Indonesia melalui gim survival horror yang terinspirasi dari Ramayana. Pemain berperan sebagai Sinta Maheswari, menavigasi alam supranatural yang dipenuhi lingkungan misterius, bangunan kuno, dan berbagai rintangan menegangkan.",
-      },
-      {
-        heading: "Gameplay & Sorotan",
-        body: "Gim ini memadukan eksplorasi, teka-teki lingkungan, dan mekanik bertahan hidup dalam empat bab. Tantangan permainan mengintegrasikan unsur budaya Jawa, termasuk teka-teki berbasis Aksara Jawa dan Wayang, menghubungkan konsep budaya dengan pengalaman interaktif.",
+        body: "Niskala: The Chosen Bloodline adalah gim 3D survival-horror action-adventure di Unreal Engine 5 yang mengangkat budaya Jawa dan epos Ramayana, mengubah literasi Aksara Jawa serta kisah Wayang menjadi teka-teki lingkungan yang atmosferik dalam empat chapter.",
       },
       {
         heading: "Kontribusi Saya",
-        body: "Berkontribusi dalam pemodelan 3D dan pengembangan lingkungan beserta aset strukturalnya. Mengimplementasikan mekanik teka-teki interaktif menggunakan Unreal Engine Blueprints, mengembangkan trigger kematian, suara, dan sinematik, mengatur pencahayaan dan audio, serta melakukan optimasi performa.",
+        body: "Berkontribusi pada sistem puzzle Blueprints, trigger sinematik, pemodelan lingkungan 3D, pencahayaan, audio, dan optimasi performa.",
+        bullets: [
+          {
+            label: "Sistem Puzzle Blueprint",
+            text: "Membangun teka-teki lingkungan interaktif bertema Aksara Jawa dan Wayang menggunakan Blueprints di Unreal Engine 5.",
+          },
+          {
+            label: "Trigger Event & Sinematik",
+            text: "Mengimplementasikan trigger kematian, audio, dan sinematik untuk mengatur ketegangan serta alur progres pemain.",
+          },
+          {
+            label: "Aset 3D & Lingkungan",
+            text: "Membuat model aset 3D dan menyusun lingkungan atmosferik bertema budaya Jawa bergaya dark fantasy.",
+          },
+          {
+            label: "Pencahayaan, Audio & Optimasi",
+            text: "Mengatur pencahayaan atmosferik, integrasi audio, serta optimasi performa dasar di sepanjang chapter yang dapat dimainkan.",
+          },
+        ],
+      },
+      {
+        heading: "Detail Proyek",
+        body: "Diselesaikan pada Maret hingga Juli 2026 bersama Tim Triad sebagai proyek gim single-player yang dikembangkan untuk ajang kompetisi mahasiswa nasional KMIPN VIII 2026.",
+        note: "Build gim yang dapat dimainkan dan dokumentasi gameplay tersedia melalui tautan unduhan proyek.",
       },
     ],
     gallery: [
-      "Lingkungan 3D dan lokasi atmosferik yang dikembangkan untuk Niskala.",
-      "Teka-teki lingkungan interaktif yang diimplementasikan dengan Unreal Engine Blueprints.",
-      "Pengaturan pencahayaan dan audio untuk memperkuat atmosfer horor permainan.",
+      "Teka-teki lingkungan Aksara Jawa interaktif yang dibangun dengan Blueprints Unreal Engine 5.",
+      "Suasana pencahayaan dan eksplorasi level bersama Sinta Maheswari di alam mimpi.",
     ],
   },
   "poly-and-olly": {
+    year: "Okt 2026 – Sekarang",
     subtitle:
-      "Gim matematika kooperatif 3D dua pemain yang mengubah pembelajaran geometri SD menjadi kerja sama langsung.",
-    role: "Desain UI/UX, Interaksi Gameplay, Pemodelan 3D & VFX",
-    meta: "Tugas Akhir · Dalam Pengembangan (Sep 2026 – Jan 2027) · Dikembangkan bersama Adli Hakimarzuq Sabekti",
+      "Poly & Olly: The Missing Pages adalah gim 3D local co-op puzzle-platformer berbasis Unity 6 untuk membantu siswa SD belajar geometri dalam lima chapter, mengubah materi bangun datar dan bangun ruang menjadi teka-teki kolaboratif yang seru.",
+    role: "Gameplay, VFX/Audio & Optimasi",
+    meta: "Proyek Tugas Akhir · Dalam Pengembangan Aktif",
     summary:
-      "Proyek Tugas Akhir di Politeknik Negeri Semarang: gim petualangan kooperatif 3D dua pemain berbasis Unity 6 (URP) yang membantu siswa SD memvisualisasikan, mendiskusikan, dan menerapkan konsep geometri 2D dan 3D bersama.",
+      "Poly & Olly: The Missing Pages adalah gim 3D local co-op puzzle-platformer berbasis Unity 6 untuk membantu siswa SD belajar geometri dalam lima chapter, mengubah materi bangun datar dan bangun ruang menjadi teka-teki kolaboratif yang seru.",
     chapters: [
       {
-        heading: "Ringkasan & Latar Belakang Masalah",
-        lead: "Membuat Geometri Mudah Dipahami Lewat Bermain dan Kerja Sama",
-        body: "Siswa sekolah dasar sering kali kesulitan melampaui sekadar menghafal rumus menuju pemahaman bentuk yang nyata. Poly & Olly: The Missing Pages mengubah konsep bangun datar dan bangun ruang menjadi penalaran spasial kolaboratif.",
-        paragraphs: [
-          "Siswa sekolah dasar sering kesulitan melampaui sekadar menghafal rumus menuju pemahaman bentuk yang nyata. Hasil TKA SD/MI 2026 menyoroti kesenjangan tersebut: nilai rata-rata Matematika berada di angka 43,41, jauh di bawah Bahasa Indonesia sebesar 60,14. Studi kelas menunjukkan kendala serupa—siswa kesulitan memahami sifat bangun datar, keliling, luas, dan visualisasi, sementara 56,5% siswa kelas V mengaku kesulitan memahami dan menyelesaikan soal bangun ruang 3D.",
-          "Poly & Olly: The Missing Pages adalah proyek Tugas Akhir kami di Politeknik Negeri Semarang—gim petualangan kooperatif dua pemain yang dirancang untuk membantu siswa SD memvisualisasikan, mendiskusikan, dan menerapkan konsep geometri 2D dan 3D bersama. Alih-alih melatih hitung dasar (tambah, kurang, kali, bagi), gim ini mengasumsikan siswa sudah memahami operasi dasar dan berfokus pada pemahaman konsep, penalaran spasial, serta pemecahan masalah.",
-        ],
-        listHeading: "Mengapa pendekatan ini berlandaskan riset:",
+        heading: "Ringkasan",
+        body: "Poly & Olly: The Missing Pages adalah gim 3D local co-op puzzle-platformer berbasis Unity 6 untuk membantu siswa SD belajar geometri dalam lima chapter, mengubah materi bangun datar dan bangun ruang menjadi teka-teki kolaboratif yang seru.",
+      },
+      {
+        heading: "Kontribusi Saya",
+        body: "Berfokus pada UI/UX dan gameplay co-op, aset puzzle 3D papercraft, sistem audio & VFX, serta optimasi performa runtime.",
         bullets: [
           {
-            label: "Jangkauan digital & penurunan stres",
-            text: "Dalam survei KPAI yang dikutip Budiawan et al. (2024), sekitar 55% anak dan remaja usia 10–18 tahun (13.840 dari 25.164 responden) bermain gim daring. Secara terpisah, Alsswey & Malak (2024) melaporkan penurunan skor gejala stres sebesar ~36,2% (dari 19,01 menjadi 12,13) ketika pembelajaran memakai gamifikasi dibanding kelompok kontrol di 17,92.",
+            label: "UI/UX & Gameplay",
+            text: "Merancang dan mengimplementasikan menu, alur teka-teki interaktif, serta umpan balik visual untuk permainan local co-op dua pemain.",
           },
           {
-            label: "Dampak pembelajaran berbasis gim",
-            text: "Meta-analisis terhadap 18 studi yang mencakup 1.595 siswa SD (Behnamnia et al., 2024) melaporkan effect size STEM keseluruhan sebesar 0,834, serta 0,571 pada enam studi khusus matematika.",
+            label: "Aset Puzzle 3D",
+            text: "Membuat aset teka-teki 3D bergaya papercraft di Blender yang selaras dengan tema geometri permainan.",
           },
           {
-            label: "Kekuatan pembelajaran kooperatif",
-            text: "Talkhan et al. (2025) menganalisis 30 studi dan menemukan effect size gabungan Hedges' g = 0,71 untuk pembelajaran matematika kooperatif—meningkat hingga g = 0,79 pada jenjang sekolah dasar.",
+            label: "Sistem Audio & VFX",
+            text: "Mengintegrasikan VFX dan audio berbasis object pooling, pustaka ScriptableObject, AudioMixer, suara spasial 3D, serta variasi pitch.",
           },
           {
-            label: "Dirancang untuk membantu guru",
-            text: "Merujuk pada Russo et al. (2021) dan Sun et al. (2023), gim ini sengaja dirancang sebagai pendamping kelas untuk mendukung scaffolding guru, bukan menggantikan peran guru.",
+            label: "Optimasi Performa",
+            text: "Meningkatkan stabilitas runtime melalui shadow culling, ParticleDistanceCuller, fisika NonAlloc, caching di Awake(), dan Animator.StringToHash.",
           },
         ],
       },
       {
-        heading: "Desain, Arahan Seni & Proses",
-        lead: "Dibangun Secara Terstruktur—Bukan Sekadar Hiburan",
-        body: "Kami membangun gim ini di Unity 6 (URP) dengan estetika low-poly papercraft terinspirasi Tearaway mengikuti 6 tahap Game Development Life Cycle (GDLC).",
-        paragraphs: [
-          "Kami membangun gim ini di Unity 6 (URP) dengan estetika low-poly papercraft yang terinspirasi dari Tearaway—memberikan wujud taktil layaknya buku cerita bagi bangun geometris abstrak agar siswa kelas 6 tertarik bereksplorasi, bukan sekadar menatap diagram datar di buku teks.",
-          "Agar aspek pedagogi sejalan dengan kenyamanan bermain, pengembangan mengikuti 6 tahap Game Development Life Cycle (GDLC) (Ramadan & Widyani, 2013):",
-        ],
-        bullets: [
-          {
-            label: "Inisiasi",
-            text: "Mengidentifikasi kesenjangan pembelajaran geometri, menentukan target siswa, dan menetapkan konsep kooperatif dua pemain seputar bangun datar (2D) dan bangun ruang (3D).",
-          },
-          {
-            label: "Pra-produksi",
-            text: "Menyusun Game Design Document (GDD), aturan permainan, progresi level, tata letak UI/UX, mekanisme soal, serta prototipe yang dapat dimainkan untuk menguji interaksi dua pemain sejak dini.",
-          },
-          {
-            label: "Produksi",
-            text: "Membangun mekanik inti, sistem kolaborasi dua pemain, tantangan geometri, aset visual, serta lingkungan interaktif di dalam Unity 6.",
-          },
-          {
-            label: "Pengujian (Alpha)",
-            text: "Memverifikasi menu, sinkronisasi co-op, sistem skor, kondisi menang/kalah, dan akurasi matematis—kembali ke tahap Pra-produksi dan Produksi setiap kali ditemukan kendala.",
-          },
-          {
-            label: "Beta & Rilis",
-            text: "Pengujian pengguna bersama siswa SD dan kuesioner pasca-bermain akan memvalidasi kegunaan, keterlibatan, dan dukungan pemahaman konsep sebelum merilis build final serta panduan pengguna.",
-          },
-        ],
-      },
-      {
-        heading: "Cara Bermain & Ruang Lingkup Evaluasi",
-        lead: "Dua Pemain. Petunjuk Bersama. Satu Solusi.",
-        body: "Setiap level meminta pemain mengamati sifat geometris, membagi tugas, membandingkan petunjuk, dan menyepakati strategi sebelum bertindak.",
-        paragraphs: [
-          "Setiap level meminta pemain mengamati sifat-sifat geometri, membagi tugas, membandingkan petunjuk, dan menyepakati strategi sebelum bertindak—mengubah penalaran matematika menjadi percakapan aktif alih-alih lembar soal individu.",
-        ],
-        listHeading: "Alur inti permainan:",
-        bullets: [
-          {
-            label: "Mulai & Pengarahan",
-            text: "Siswa masuk melalui menu utama (Bermain, Panduan, Materi Belajar, Pengaturan) lalu membaca tujuan dan aturan tantangan dengan jelas.",
-          },
-          {
-            label: "Eksplorasi & Pemecahan",
-            text: "Pemain memeriksa objek 2D/3D interaktif dan petunjuk untuk mengidentifikasi sifat, ukuran sisi, keliling, luas, luas permukaan, maupun volume.",
-          },
-          {
-            label: "Kolaborasi & Validasi",
-            text: "Kedua pemain berdiskusi menentukan strategi dan mengeksekusi aksi bersama. Sistem memberikan umpan balik positif jika benar atau arahan korektif agar tim dapat berefleksi dan mencoba lagi.",
-          },
-          {
-            label: "Progres & Rangkuman",
-            text: "Tantangan yang terselesaikan mencatat progres menuju tahap berikutnya yang lebih menantang, diakhiri pencapaian tim dan ringkasan konsep matematika yang diterapkan.",
-          },
-        ],
-        note: "Status Terkini & Fokus Evaluasi: Saat ini masih dalam tahap pengembangan menjelang jadwal uji coba beta di sekolah pada Januari 2027. Evaluasi berfokus pada fungsionalitas, kemudahan penggunaan, pengalaman pengguna, serta sejauh mana gim membantu pemahaman konsep geometri 2D dan 3D—ditempatkan secara eksplisit sebagai evaluasi media belajar jangka pendek, bukan klaim peningkatan akademik jangka panjang.",
+        heading: "Detail Proyek",
+        body: "Dikembangkan sejak Oktober 2026 hingga sekarang sebagai proyek gim kolaboratif tugas akhir berbasis Unity 6 (URP), saat ini masih dalam tahap pengembangan aktif menggunakan Git, GitHub, dan Git LFS.",
+        note: "Demo gim dan akses repositori tersedia sesuai permintaan selama tahap pengembangan aktif.",
       },
     ],
     gallery: [
-      "Lingkungan 3D taktil bergaya papercraft yang dibangun di Unity 6 (URP).",
-      "Tantangan kooperatif dua pemain seputar bangun datar dan bangun ruang.",
-      "Antarmuka pendamping belajar, petunjuk bersama, dan iterasi uji Alpha/Beta.",
+      "Kamera co-op split-screen dinamis, UI puzzle interaktif, dan efek VFX papercraft saat bermain.",
+      "Tata letak scene dan alur aset di Unity 6 (URP) yang dioptimalkan untuk permainan co-op.",
     ],
   },
   "crowdfunding-cerdas": {
+    year: "2026",
     subtitle:
-      "Film animasi pendek 3D yang mengubah literasi donasi digital dan data kedermawanan menjadi cerita yang menarik.",
-    role: "Pemodelan 3D, Rigging, Animasi Karakter & Motion Graphics",
-    meta: "OLIVIA X 2025 (Digital Creative) · Durasi 3:53",
+      "Crowdfunding Cerdas adalah animasi edukasi 3D yang dibuat di Blender untuk mengenalkan konsep crowdfunding serta literasi digital dan sosial, sekaligus menampilkan produksi aset 3D, penataan lingkungan, dan pencahayaan visual.",
+    role: "3D Artist",
+    meta: "Animasi Edukasi 3D · Blender",
     summary:
-      "Animasi edukasi 3D berdurasi 3 menit 53 detik yang diproduksi di Blender untuk kategori Digital Creative di OLIVIA X 2025, memadukan kisah karakter Rey & Zara dengan infografis animasi World Giving Index 2023 tentang donasi digital yang aman.",
+      "Crowdfunding Cerdas adalah animasi edukasi 3D yang dibuat di Blender untuk mengenalkan konsep crowdfunding serta literasi digital dan sosial, sekaligus menampilkan produksi aset 3D, penataan lingkungan, dan pencahayaan visual.",
     chapters: [
       {
-        heading: "Konsep & Misi",
-        lead: "Mengajarkan Donasi Daring yang Aman Lewat Cerita 3D",
-        body: "Crowdfunding Cerdas: Ketika Teknologi Bertemu Kemanusiaan adalah animasi edukasi 3D berdurasi 3 menit 53 detik yang dibuat untuk kategori Digital Creative di OLIVIA X 2025.",
-        paragraphs: [
-          "Penggalangan dana daring memudahkan siapa saja untuk berbuat baik—namun juga menuntut literasi digital yang lebih tajam agar donatur tahu cara memverifikasi kampanye dan berdonasi dengan aman. Crowdfunding Cerdas: Ketika Teknologi Bertemu Kemanusiaan adalah animasi edukasi 3D berdurasi 3 menit 53 detik untuk kategori Digital Creative pada ajang OLIVIA X 2025.",
-          "Ditujukan bagi remaja dan dewasa muda, film ini menguraikan kebiasaan donasi digital yang bertanggung jawab lewat cerita yang dekat dengan keseharian, bukan aturan kaku atau slide panjang.",
-        ],
+        heading: "Ringkasan",
+        body: "Crowdfunding Cerdas adalah animasi edukasi 3D yang dibuat di Blender untuk mengenalkan konsep crowdfunding serta literasi digital dan sosial, sekaligus menampilkan produksi aset 3D, penataan lingkungan, dan pencahayaan visual.",
       },
       {
-        heading: "Alur Produksi & Storytelling Visual",
-        lead: "Animasi Karakter Bertemu Visualisasi Data di Blender",
-        body: "Seluruh proyek diproduksi di dalam Blender, memadukan adegan karakter dengan segmen infografis animasi.",
-        paragraphs: [
-          "Seluruh proyek dikerjakan di dalam Blender dengan menggabungkan adegan berbasis karakter dan segmen infografis bergerak:",
-        ],
+        heading: "Kontribusi Saya",
+        body: "Menangani pemodelan kota 3D, properti pendukung, animasi karakter & adegan, serta penataan pencahayaan di Blender.",
         bullets: [
           {
-            label: "Pemodelan 3D & rigging",
-            text: "Membangun aset poligonal orisinal dan karakter ber-rig—Rey dan Zara—sebagai penggerak cerita yang memandu penonton melewati skenario donasi daring sehari-hari.",
+            label: "Pemodelan Kota & Lingkungan",
+            text: "Membangun latar kota dan lingkungan 3D di Blender untuk mendukung alur cerita secara visual.",
           },
           {
-            label: "Motion graphics & infografis",
-            text: "Menerjemahkan data kedermawanan dunia nyata, termasuk temuan dari World Giving Index 2023, menjadi rangkaian visual 3D/2D animatif agar tren statistik terbaca jelas di layar.",
+            label: "Pembuatan Properti 3D",
+            text: "Memodelkan berbagai properti pendukung dan detail lingkungan dengan geometri rapi untuk komposisi adegan yang konsisten.",
           },
           {
-            label: "Ritme penyampaian yang menjaga fokus",
-            text: "Menyusun durasi 3:53 agar mengalir mulus dari dialog karakter, kesadaran risiko penipuan, hingga langkah praktis berdonasi secara aman.",
+            label: "Animasi Karakter & Adegan",
+            text: "Menganimasikan karakter serta elemen latar adegan agar penyampaian pesan edukasi terasa hidup dan mudah diikuti.",
+          },
+          {
+            label: "Pengaturan Pencahayaan Adegan",
+            text: "Menata pencahayaan dan framing di setiap adegan untuk menjaga suasana visual, kedalaman, dan keterbacaan objek.",
           },
         ],
       },
       {
-        heading: "Poin Penting & Perkembangan Keahlian",
-        lead: "Mengubah Etika Digital yang Kompleks Menjadi Media Tontonan",
-        body: "Pembuatan Crowdfunding Cerdas memperkuat eksekusi teknis 3D sekaligus desain komunikasi visual.",
-        paragraphs: [
-          "Pembuatan Crowdfunding Cerdas mengasah eksekusi teknis 3D sekaligus kemampuan komunikasi visual:",
-        ],
-        bullets: [
-          {
-            label: "Pemahaman pipeline penuh",
-            text: "Menghubungkan pemodelan poligonal, rigging kerangka karakter, animasi adegan, dan pengaturan tempo infografis dalam satu film pendek utuh.",
-          },
-          {
-            label: "Storytelling berbasis data",
-            text: "Melatih penyederhanaan statistik indeks amal nyata menjadi visual ramah audiens tanpa terasa melelahkan.",
-          },
-          {
-            label: "Media berbasis tujuan",
-            text: "Menempatkan animasi 3D bukan sekadar pamer visual, melainkan edukasi publik praktis seputar penggunaan teknologi yang aman.",
-          },
-        ],
+        heading: "Detail Proyek",
+        body: "Diselesaikan pada tahun 2026 sebagai proyek media edukasi 3D kolaboratif yang berfokus pada pembuatan aset Blender, penyusunan adegan, dan alur kerja animasi.",
+        note: "Video animasi 3D lengkap dapat ditonton melalui tautan video eksternal.",
       },
     ],
     gallery: [
-      "Karakter 3D poligonal orisinal Rey dan Zara yang di-rig dan dianimasikan di Blender.",
-      "Infografis animasi 3D/2D World Giving Index 2023 yang menyatu ke dalam alur cerita.",
-      "Narasi edukasi berdurasi 3:53 untuk kategori Digital Creative OLIVIA X 2025.",
+      "Tampilan lingkungan 3D, properti, dan ruang kerja animasi karakter di dalam Blender.",
+      "Adegan akhir dengan penataan cahaya yang menonjolkan komposisi visual dan alur cerita.",
     ],
   },
   "arena-karya": {
+    year: "Mar – Jun 2026",
     subtitle:
-      "Platform berbasis web untuk menyederhanakan penyelenggaraan dan pengelolaan kompetisi kreatif bagi empat peran pengguna.",
-    role: "Pengembang Backend",
+      "Arena Karya adalah platform web manajemen kompetisi dan acara kreatif berbasis Next.js dan Supabase, menyediakan alur kerja khusus bagi administrator, penyelenggara, juri, dan peserta mulai dari pendaftaran hingga penilaian.",
+    role: "Backend Developer",
     meta: "Aplikasi Web · Mar – Jun 2026 · Selesai",
     summary:
-      "Arena Karya menyederhanakan kompetisi dan acara kreatif dengan alur kerja dan dasbor khusus untuk Administrator, Panitia, Juri, dan Peserta—mulai dari pengaturan acara, pendaftaran, verifikasi email, pembayaran, hingga penilaian karya.",
+      "Arena Karya adalah platform web manajemen kompetisi dan acara kreatif berbasis Next.js dan Supabase, menyediakan alur kerja khusus bagi administrator, penyelenggara, juri, dan peserta mulai dari pendaftaran hingga penilaian.",
     chapters: [
       {
         heading: "Ringkasan",
-        body: "Arena Karya adalah platform berbasis web yang dirancang untuk menyederhanakan penyelenggaraan dan pengelolaan kompetisi serta acara kreatif.",
-        paragraphs: [
-          "Arena Karya adalah platform berbasis web yang dirancang untuk menyederhanakan penyelenggaraan dan pengelolaan kompetisi serta acara kreatif. Platform ini menyediakan alur kerja dan dasbor khusus bagi empat peran pengguna—Administrator, Panitia, Juri, dan Peserta—mencakup pengaturan acara, pendaftaran, verifikasi email, pembayaran biaya masuk, hingga penilaian karya.",
-        ],
+        body: "Arena Karya adalah platform web manajemen kompetisi dan acara kreatif berbasis Next.js dan Supabase, menyediakan alur kerja khusus bagi administrator, penyelenggara, juri, dan peserta mulai dari pendaftaran hingga penilaian.",
       },
       {
         heading: "Kontribusi Saya",
-        body: "Berfokus pada pengembangan backend, desain skema basis data, autentikasi, serta integrasi layanan pihak ketiga.",
+        body: "Berfokus pada arsitektur backend, logika alur kompetisi, integrasi email dan pembayaran, serta kolaborasi tim melalui GitHub.",
         bullets: [
           {
-            label: "Backend & alur multi-peran",
-            text: "Mengembangkan backend dengan Supabase (PostgreSQL) dan route/service server-side Next.js untuk mendukung alur data lintas Administrator, Panitia, Juri, dan Peserta.",
+            label: "Arsitektur Backend & Basis Data",
+            text: "Mengembangkan logika server-side dan skema PostgreSQL di Supabase untuk mendukung empat peran pengguna berbeda.",
           },
           {
-            label: "Basis data & logika kompetisi",
-            text: "Berkolaborasi dalam perancangan skema basis data, autentikasi, dan logika inti pengelolaan kompetisi (linimasa acara, pendaftaran peserta, dan alur kualifikasi).",
+            label: "Logika Alur Kompetisi",
+            text: "Membangun alur backend untuk pembuatan acara, lini masa kompetisi, pendaftaran peserta, dan manajemen kualifikasi.",
           },
           {
-            label: "Integrasi pihak ketiga",
-            text: "Membantu mengintegrasikan Brevo untuk verifikasi email dan Midtrans (Sandbox) untuk pembayaran biaya pendaftaran kompetisi.",
+            label: "Integrasi Email & Pembayaran",
+            text: "Mengintegrasikan Brevo untuk verifikasi email akun serta Midtrans Sandbox untuk pembayaran biaya pendaftaran kompetisi.",
           },
           {
-            label: "Kolaborasi tim",
-            text: "Berkolaborasi dengan tim frontend dan UI/UX melalui Git dan GitHub menggunakan feature branch.",
+            label: "Kolaborasi Tim via Git",
+            text: "Berkolaborasi bersama tim frontend dan UI/UX melalui branch GitHub agar integrasi rute backend tetap sinkron.",
           },
         ],
       },
       {
         heading: "Detail Proyek",
-        body: "Dikembangkan pada Maret–Juni 2026 sebagai aplikasi web tim menggunakan Next.js, React, TypeScript, Tailwind CSS, Supabase (PostgreSQL), Brevo, dan Midtrans (Sandbox).",
-        note: "Kode sumber tersedia di GitHub: github.com/zerocode129/arena-karya.",
+        body: "Diselesaikan pada Maret hingga Juni 2026 sebagai platform web berbasis proyek kolaboratif yang melibatkan tim Frontend, Backend, dan UI/UX.",
+        note: "Kode sumber tersedia secara publik di GitHub melalui github.com/zerocode129/arena-karya.",
       },
     ],
     gallery: [
-      "Dasbor pengelolaan kompetisi dan alur kerja terstruktur untuk empat peran pengguna.",
-      "Pendaftaran acara, verifikasi email, pembayaran biaya masuk, dan penilaian karya.",
+      "Dasbor penyelenggara dan peserta yang didukung alur data multi-peran di Supabase.",
+      "Alur lengkap pendaftaran peserta, pemantauan lini masa, dan pembayaran melalui Midtrans.",
     ],
   },
   dentalink: {
+    year: "Okt 2025 – Mei 2026",
     subtitle:
-      "Aplikasi mobile yang mempermudah pemesanan jadwal klinik gigi dan layanan telekonsultasi.",
-    role: "Pengembang Mobile",
-    meta: "Aplikasi Mobile · Okt 2025 – Mei 2026 · Selesai",
+      "Dentalink adalah aplikasi seluler berbasis Flutter untuk memudahkan pemesanan jadwal klinik gigi dan telekonsultasi, membantu pasien terhubung dengan tenaga medis gigi melalui pengelolaan data SQL relasional yang terstruktur.",
+    role: "Pengembang Aplikasi Seluler",
+    meta: "Aplikasi Seluler · Okt 2025 – Mei 2026 · Selesai",
     summary:
-      "Dentalink mempermudah pemesanan klinik gigi dan layanan telekonsultasi sehingga pasien dapat mengatur janji temu dan berkonsultasi dengan tenaga medis gigi yang didukung basis data SQL relasional.",
+      "Dentalink adalah aplikasi seluler berbasis Flutter untuk memudahkan pemesanan jadwal klinik gigi dan telekonsultasi, membantu pasien terhubung dengan tenaga medis gigi melalui pengelolaan data SQL relasional yang terstruktur.",
     chapters: [
       {
         heading: "Ringkasan",
-        body: "Dentalink adalah aplikasi mobile untuk menyederhanakan pemesanan klinik gigi dan layanan telekonsultasi.",
-        paragraphs: [
-          "Dentalink adalah aplikasi mobile yang dibangun untuk mempermudah pemesanan jadwal klinik gigi dan layanan telekonsultasi. Platform ini membantu pasien membuat janji temu dan berkonsultasi dengan dokter gigi secara lebih praktis, didukung data pasien dan klinik yang terstruktur dalam basis data SQL relasional.",
-        ],
+        body: "Dentalink adalah aplikasi seluler berbasis Flutter untuk memudahkan pemesanan jadwal klinik gigi dan telekonsultasi, membantu pasien terhubung dengan tenaga medis gigi melalui pengelolaan data SQL relasional yang terstruktur.",
       },
       {
         heading: "Kontribusi Saya",
-        body: "Berkolaborasi membangun alur UI mobile, pengelolaan data SQL, serta kolaborasi tim.",
+        body: "Berkolaborasi dalam antarmuka Flutter, alur pemesanan jadwal, pengelolaan data SQL relasional, serta pengembangan kolaboratif tim.",
         bullets: [
           {
-            label: "Layar Flutter & alur pengguna",
-            text: "Berkolaborasi membangun tampilan aplikasi mobile dan alur pemesanan serta telekonsultasi di Flutter.",
+            label: "Implementasi UI Seluler",
+            text: "Berkolaborasi membangun antarmuka Flutter yang responsif untuk pencarian klinik, pemesanan jadwal, dan alur telekonsultasi.",
           },
           {
-            label: "Basis data SQL relasional",
-            text: "Mengelola jadwal klinik, data pasien, dan catatan janji temu menggunakan basis data SQL relasional.",
+            label: "Alur Pemesanan Jadwal",
+            text: "Mengimplementasikan alur penjadwalan pasien untuk mempermudah pemilihan slot waktu klinik serta pemantauan janji temu.",
           },
           {
-            label: "Kolaborasi tim",
-            text: "Berkolaborasi dengan anggota tim melalui Git dan GitHub.",
+            label: "Pengelolaan Data SQL",
+            text: "Mengelola basis data SQL relasional untuk menyimpan jadwal klinik, profil pasien, serta riwayat pemesanan.",
+          },
+          {
+            label: "Pengembangan Aplikasi Kolaboratif",
+            text: "Mengoordinasikan pembaruan fitur dan debugging bersama rekan tim menggunakan alur kerja Git dan GitHub.",
           },
         ],
       },
       {
         heading: "Detail Proyek",
-        body: "Dikembangkan pada Oktober 2025–Mei 2026 sebagai aplikasi mobile lintas platform menggunakan Flutter, Dart, dan basis data SQL relasional.",
-        note: "Kode sumber tersedia di GitHub: github.com/Bhosya/dentalink.",
+        body: "Diselesaikan pada Oktober 2025 hingga Mei 2026 sebagai proyek aplikasi seluler akademik kolaboratif yang dibangun menggunakan Flutter dan SQL.",
+        note: "Repositori proyek tersimpan di GitHub melalui github.com/Bhosya/dentalink.",
       },
     ],
     gallery: [
-      "Tampilan layar mobile dan alur pemesanan janji temu klinik gigi.",
-      "Antarmuka telekonsultasi pasien yang didukung catatan klinik dan janji temu terstruktur.",
+      "Antarmuka penjadwalan janji temu pasien dan telekonsultasi yang dibangun dengan Flutter.",
+      "Riwayat pemesanan dan data pasien terstruktur yang didukung basis data SQL relasional.",
     ],
   },
 };
@@ -416,6 +358,7 @@ export function getLocalizedProject(project: Project, locale: Locale): Project {
 
   return {
     ...project,
+    year: override.year ?? project.year,
     subtitle: override.subtitle,
     role: override.role,
     meta: override.meta ?? project.meta,

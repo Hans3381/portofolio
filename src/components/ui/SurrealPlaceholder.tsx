@@ -7,6 +7,7 @@ interface SurrealPlaceholderProps {
   readonly title: string;
   readonly imageSrc?: string;
   readonly aspect?: AspectVariant;
+  readonly fit?: "cover" | "contain";
   readonly priority?: boolean;
   readonly className?: string;
 }
@@ -139,12 +140,18 @@ export function SurrealPlaceholder({
   title,
   imageSrc,
   aspect = "wide",
+  fit = "cover",
   priority = false,
   className = "",
 }: SurrealPlaceholderProps) {
+  const frameAspect =
+    fit === "contain" && aspect === "portrait"
+      ? "aspect-[9/19]"
+      : ASPECT_CLASSES[aspect];
+
   return (
     <div
-      className={`group relative overflow-hidden rounded-xl border border-white/15 bg-[#0D0D11] ${ASPECT_CLASSES[aspect]} ${className}`}
+      className={`group relative overflow-hidden rounded-sm border border-white/10 bg-[#030304]/60 ${frameAspect} ${className}`}
     >
       {imageSrc ? (
         <Image
@@ -152,32 +159,34 @@ export function SurrealPlaceholder({
           alt={title}
           fill
           priority={priority}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 45vw"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 55vw, 50vw"
+          className={`${fit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-500 ease-out group-hover:scale-[1.015]`}
         />
       ) : (
-        <div className="relative h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 opacity-20"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
-            }}
-          />
-          {renderModernArtwork(motif)}
-        </div>
-      )}
+        <>
+          <div className="relative h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-20"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
+                backgroundSize: "32px 32px",
+              }}
+            />
+            {renderModernArtwork(motif)}
+          </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/12 bg-[#09090B]/85 px-4 py-2.5 backdrop-blur-md">
-        <span className="font-mono text-[10px] font-medium tracking-[0.16em] text-zinc-200 uppercase">
-          {figureLabel}
-        </span>
-        <span className="rounded bg-[#4ECDC4]/15 px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.12em] text-[#4ECDC4] uppercase">
-          {imageSrc ? "ARCHIVE" : "PREVIEW"}
-        </span>
-      </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/12 bg-[#030304]/85 px-4 py-2.5 backdrop-blur-md">
+            <span className="font-mono text-[10px] font-medium tracking-[0.16em] text-zinc-200 uppercase">
+              {figureLabel}
+            </span>
+            <span className="font-mono text-[10px] font-medium tracking-[0.12em] text-[#4ECDC4] uppercase">
+              PREVIEW
+            </span>
+          </div>
+        </>
+      )}
     </div>
   );
 }

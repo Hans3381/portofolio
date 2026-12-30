@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { isGateBlocking, markHeroReady } from "@/lib/heroReady";
 import { createParticleImageRenderer } from "./renderer";
 import { samplePortraitParticles } from "./sampleImage";
 import type { ParticleImageProps, SampledParticleData } from "./types";
@@ -48,15 +49,26 @@ export default function ParticleImage({
 
   useEffect(() => {
     let active = true;
-    samplePortraitParticles(image, resolution, bottomScatterRatio).then(
-      (sampled) => {
-        if (active && sampled) {
-          setData(sampled);
-        }
-      },
-    );
+    const startSampling = () => {
+      samplePortraitParticles(image, resolution, bottomScatterRatio).then(
+        (sampled) => {
+          if (!active) return;
+          if (sampled) {
+            setData(sampled);
+          } else {
+            markHeroReady();
+          }
+        },
+      );
+    };
+
+    // Defer CPU pixel sampling slightly while SnakeGate starts animating so first ticks never stall
+    const delayMs = isGateBlocking() ? 220 : 0;
+    const timer = window.setTimeout(startSampling, delayMs);
+
     return () => {
       active = false;
+      window.clearTimeout(timer);
     };
   }, [image, resolution, bottomScatterRatio]);
 
@@ -73,6 +85,10 @@ export default function ParticleImage({
       stateRef,
       onContextRestored: () => setGeneration((value) => value + 1),
     });
+
+    if (!handle) {
+      markHeroReady();
+    }
 
     return () => {
       handle?.dispose();

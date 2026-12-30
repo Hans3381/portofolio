@@ -1,5 +1,10 @@
 import type { RefObject } from "react";
 import {
+  isGateBlocking,
+  markHeroReady,
+  subscribeGateBlocking,
+} from "@/lib/heroReady";
+import {
   PARTICLE_FRAGMENT_SHADER,
   PARTICLE_VERTEX_SHADER,
 } from "./shaders";
@@ -138,6 +143,7 @@ export function createParticleImageRenderer({
   let lastNow = performance.now();
   let visible = true;
   let pageVisible = document.visibilityState !== "hidden";
+  let gateBlocked = isGateBlocking();
   let lost = false;
 
   const isLowCore =
@@ -211,30 +217,53 @@ export function createParticleImageRenderer({
     rafId = 0;
   };
 
-  const onVisibility = () => {
-    pageVisible = document.visibilityState !== "hidden";
-    if (pageVisible && !rafId && !lost && visible) {
+  const scheduleLoop = () => {
+    if (!rafId && !lost && visible && pageVisible && !gateBlocked) {
       lastNow = performance.now();
       rafId = requestAnimationFrame(render);
     }
   };
 
+  const onVisibility = () => {
+    pageVisible = document.visibilityState !== "hidden";
+    scheduleLoop();
+  };
+
+  const unsubscribeGate = subscribeGateBlocking(() => {
+    gateBlocked = isGateBlocking();
+    if (!gateBlocked) {
+      updateAnchorMetrics();
+      scheduleLoop();
+    } else if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  });
+
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(container);
+
+  let metricsRafId = 0;
+  const onScroll = () => {
+    if (!visible || gateBlocked || metricsRafId) return;
+    metricsRafId = requestAnimationFrame(() => {
+      metricsRafId = 0;
+      if (visible && !gateBlocked) {
+        updateAnchorMetrics();
+      }
+    });
+  };
 
   const intersection = new IntersectionObserver((entries) => {
     visible = entries.some((entry) => entry.isIntersecting);
     if (visible) {
       updateAnchorMetrics();
-      if (!rafId && !lost && pageVisible) {
-        lastNow = performance.now();
-        rafId = requestAnimationFrame(render);
-      }
+      scheduleLoop();
     }
   });
   intersection.observe(container);
 
-  window.addEventListener("scroll", updateAnchorMetrics, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("pointermove", onPointerMove, { passive: true });
   document.documentElement.addEventListener("pointerleave", onPointerLeave);
   canvas.addEventListener("webglcontextlost", onContextLost);
@@ -243,12 +272,7 @@ export function createParticleImageRenderer({
 
   resize();
 
-  const render = (now: number) => {
-    rafId = 0;
-    if (lost || !visible || !pageVisible) return;
-
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
-    lastNow = now;
+  const drawFrame = (dt: number) => {
     const s = stateRef.current;
 
     if (!reduceMotion) {
@@ -286,18 +310,32 @@ export function createParticleImageRenderer({
     gl.uniform1f(uPointerActive, pointerActive);
 
     gl.drawArrays(gl.POINTS, 0, data.count);
+  };
+
+  const render = (now: number) => {
+    rafId = 0;
+    if (lost || !visible || !pageVisible || gateBlocked) return;
+
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+    lastNow = now;
+    drawFrame(dt);
 
     rafId = requestAnimationFrame(render);
   };
 
-  rafId = requestAnimationFrame(render);
+  // Warmup 1 frame selama loading screen agar shader sudah terkompilasi tanpa stutter saat reveal
+  drawFrame(0.016);
+  markHeroReady();
+  scheduleLoop();
 
   return {
     dispose: () => {
       cancelAnimationFrame(rafId);
+      if (metricsRafId) cancelAnimationFrame(metricsRafId);
+      unsubscribeGate();
       resizeObserver.disconnect();
       intersection.disconnect();
-      window.removeEventListener("scroll", updateAnchorMetrics);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointerMove);
       document.documentElement.removeEventListener(
         "pointerleave",

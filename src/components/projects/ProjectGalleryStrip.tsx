@@ -121,54 +121,58 @@ export function ProjectGalleryStrip({
       const vh = window.innerHeight || 800;
       const isDesktop = vw >= 768;
 
-      const cardW = isPortrait
-        ? Math.min(vh * 0.44 * (9 / 19), 200)
-        : Math.min(vw * 0.27, 400);
-      const cardH = isPortrait
-        ? cardW * (19 / 9)
-        : cardW * (10 / 16);
-      const gap = isPortrait
-        ? Math.min(vw * 0.045, 52)
-        : Math.min(vw * 0.03, 38);
-      const step = cardW + gap;
-
-      for (let i = 0; i < cards.length; i += 1) {
-        const cardEl = cardRefs.current[i];
-        if (!cardEl) continue;
-        cardEl.style.width = `${cardW.toFixed(1)}px`;
-        cardEl.style.height = `${cardH.toFixed(1)}px`;
-      }
-      track.style.gap = `${gap.toFixed(1)}px`;
-
       if (!isDesktop || reduceMotion) {
-        track.style.transform = "translate3d(0, 0, 0)";
+        track.style.transform = "none";
         cardRefs.current.forEach((el) => {
           if (!el) return;
-          el.style.transform = "scale(1)";
+          el.style.width = "";
+          el.style.height = "";
+          el.style.marginLeft = "";
+          el.style.marginTop = "";
+          el.style.transform = "none";
           el.style.zIndex = "1";
           el.style.borderRadius = "4px";
+          el.style.opacity = "1";
         });
         return;
       }
 
-      const { activeSlide, zooms } = computeTimeline(progress);
-      const centerOffset = (cards.length - 1) / 2;
-      const trackX = (centerOffset - activeSlide) * step;
-      track.style.transform = `translate3d(${trackX.toFixed(2)}px, 0, 0)`;
+      // Lay out cards at FULLSCREEN native size so zooming to scale(1) is 100% razor-sharp
+      // (scaling UP from a 400px box causes browser layer blurriness)
+      const baseW = isPortrait ? Math.round(vh * 0.9 * (9 / 19)) : vw;
+      const baseH = isPortrait ? Math.round(vh * 0.9) : vh;
 
+      const smallW = isPortrait
+        ? Math.min(vh * 0.44 * (9 / 19), 200)
+        : Math.min(vw * 0.27, 400);
+      const smallScale = isPortrait
+        ? smallW / baseW
+        : Math.min(smallW / vw, (smallW * (10 / 16)) / vh);
+      const renderedSmallW = baseW * smallScale;
+      const gap = isPortrait
+        ? Math.min(vw * 0.045, 52)
+        : Math.min(vw * 0.03, 38);
+      const step = renderedSmallW + gap;
+
+      const { activeSlide, zooms } = computeTimeline(progress);
       const maxZoom = Math.max(zooms[0], zooms[1], zooms[2]);
-      const fullScale = isPortrait
-        ? Math.min(vw / cardW, (vh * 0.9) / cardH)
-        : Math.max(vw / cardW, vh / cardH);
+      const centerOffset = (cards.length - 1) / 2;
 
       for (let i = 0; i < cards.length; i += 1) {
         const cardEl = cardRefs.current[i];
         const z = zooms[i] ?? 0;
         if (cardEl) {
-          const s = 1 + z * (fullScale - 1);
-          cardEl.style.transform = `translate3d(0, 0, 0) scale(${s.toFixed(4)})`;
+          cardEl.style.width = `${baseW}px`;
+          cardEl.style.height = `${baseH}px`;
+          cardEl.style.marginLeft = `${(-baseW / 2).toFixed(1)}px`;
+          cardEl.style.marginTop = `${(-baseH / 2).toFixed(1)}px`;
+
+          const restingX = (i - centerOffset + (centerOffset - activeSlide)) * step;
+          const x = restingX * (1 - z);
+          const s = smallScale + z * (1 - smallScale);
+
+          cardEl.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0) scale(${s.toFixed(4)})`;
           cardEl.style.zIndex = z > 0.01 ? "20" : "1";
-          cardEl.style.borderRadius = `${((1 - z) * 6).toFixed(2)}px`;
           cardEl.style.opacity = String(
             z > 0.01 ? 1 : Math.max(0.28, 1 - maxZoom * 0.72),
           );
@@ -267,7 +271,7 @@ export function ProjectGalleryStrip({
 
           <div
             ref={trackRef}
-            className="relative z-10 flex items-center justify-center will-change-transform"
+            className="absolute inset-0 z-10 overflow-hidden"
           >
             {cards.map((card, idx) => (
               <div
@@ -275,7 +279,7 @@ export function ProjectGalleryStrip({
                 ref={(node) => {
                   cardRefs.current[idx] = node;
                 }}
-                className="relative shrink-0 overflow-hidden bg-[#0B0B0E] shadow-[0_24px_80px_rgba(0,0,0,0.7)] will-change-[transform,opacity,border-radius]"
+                className="absolute top-1/2 left-1/2 overflow-hidden bg-[#0B0B0E] origin-center shadow-[0_24px_80px_rgba(0,0,0,0.7)] will-change-[transform,opacity]"
               >
                 <Image
                   src={card.src}

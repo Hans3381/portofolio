@@ -139,6 +139,36 @@ body {
   will-change: opacity, transform, filter;
 }
 
+@keyframes loadingDotPulse {
+  0%,
+  20% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  80%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+}
+
+.loading-dot {
+  display: inline-block;
+  animation: loadingDotPulse 1.2s ease-in-out infinite;
+}
+
+.loading-dot-2 {
+  animation-delay: 180ms;
+}
+
+.loading-dot-3 {
+  animation-delay: 360ms;
+}
+
 /* Project Tech & Tools running marquee */
 @keyframes techMarqueeScroll {
   from {
@@ -254,6 +284,7 @@ body {
   .gate-fade-sweep-veil,
   .gate-sweep-beam,
   .gate-board-fade-out,
+  .loading-dot,
   .diagonal-clip-shutter,
   .diagonal-clip-blade,
   .diagonal-clip-hero,

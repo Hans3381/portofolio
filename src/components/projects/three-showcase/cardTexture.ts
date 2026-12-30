@@ -1,8 +1,10 @@
 import * as THREE from "three";
 import type { Project, SurrealMotif } from "@/types/portfolio";
 
-const CARD_WIDTH = 960;
-const CARD_HEIGHT = 620;
+const LOGICAL_WIDTH = 960;
+const LOGICAL_HEIGHT = 620;
+const CARD_WIDTH = 640;
+const CARD_HEIGHT = 412;
 
 function drawMotifPattern(
   ctx: CanvasRenderingContext2D,
@@ -129,8 +131,16 @@ function drawCardContent(
   project: Project,
   heroImage: HTMLImageElement | null,
 ) {
-  const w = CARD_WIDTH;
-  const h = CARD_HEIGHT;
+  const w = LOGICAL_WIDTH;
+  const h = LOGICAL_HEIGHT;
+  ctx.setTransform(
+    CARD_WIDTH / LOGICAL_WIDTH,
+    0,
+    0,
+    CARD_HEIGHT / LOGICAL_HEIGHT,
+    0,
+    0,
+  );
 
   ctx.fillStyle = "#0E1116";
   ctx.fillRect(0, 0, w, h);
@@ -228,7 +238,9 @@ export function createProjectCardTexture(
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 4;
+  texture.generateMipmaps = false;
+  texture.minFilter = THREE.LinearFilter;
+  texture.anisotropy = 2;
 
   if (ctx && project.heroImageSrc) {
     const img = new window.Image();

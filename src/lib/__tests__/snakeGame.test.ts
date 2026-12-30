@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  chooseAutoDirection,
   createInitialSnakeState,
   getActiveColumnsAtElapsedMs,
   getLinearColumnState,
@@ -7,6 +8,7 @@ import {
   queueDirection,
   spawnFood,
   stepSnake,
+  stepSnakeAuto,
   TARGET_FOOD_COUNT,
   WAVE_TOTAL_DURATION_MS,
 } from "@/lib/snakeGame";
@@ -105,5 +107,22 @@ describe("snakeGame engine", () => {
       widthRatio: 0,
       opacity: 0,
     });
+  });
+
+  it("auto-plays safely toward food without freezing during loading", () => {
+    let state = {
+      ...createInitialSnakeState(),
+      food: { x: 6, y: 6 },
+    };
+
+    expect(chooseAutoDirection(state)).toBe("RIGHT");
+
+    for (let i = 0; i < 40; i += 1) {
+      state = stepSnakeAuto(state, () => 0.25);
+      expect(state.phase).toBe("playing");
+    }
+
+    expect(state.foodsEaten).toBeGreaterThanOrEqual(1);
+    expect(state.snake.length).toBeLessThanOrEqual(14);
   });
 });

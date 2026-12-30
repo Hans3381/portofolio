@@ -255,3 +255,116 @@ export function stepSnake(
     ticks: state.ticks + 1,
   };
 }
+
+const ALL_DIRECTIONS: readonly Direction[] = ["UP", "DOWN", "LEFT", "RIGHT"];
+
+function toroidalDistance(a: number, b: number, size: number): number {
+  const diff = Math.abs(a - b);
+  return Math.min(diff, size - diff);
+}
+
+function distanceToFood(point: GridPoint, food: GridPoint): number {
+  let best = Number.POSITIVE_INFINITY;
+  for (let dy = 0; dy < FOOD_SIZE; dy += 1) {
+    for (let dx = 0; dx < FOOD_SIZE; dx += 1) {
+      const dist =
+        toroidalDistance(point.x, food.x + dx, GRID_COLUMNS) +
+        toroidalDistance(point.y, food.y + dy, GRID_ROWS);
+      if (dist < best) {
+        best = dist;
+      }
+    }
+  }
+  return best;
+}
+
+export function chooseAutoDirection(state: SnakeGameState): Direction {
+  const head = state.snake[0];
+  const validDirections = ALL_DIRECTIONS.filter(
+    (dir) => !isOppositeDirection(state.direction, dir),
+  );
+
+  let bestDirection: Direction = state.direction;
+  let bestScore = Number.POSITIVE_INFINITY;
+
+  for (const dir of validDirections) {
+    const nextHead = advanceHead(head, dir);
+    const eating = isPointInFood(nextHead, state.food);
+    const bodyToCheck = eating
+      ? state.snake
+      : state.snake.slice(0, state.snake.length - 1);
+    const hitsSelf = bodyToCheck.some(
+      (segment) => segment.x === nextHead.x && segment.y === nextHead.y,
+    );
+
+    if (hitsSelf) continue;
+
+    // Slight preference to keep moving straight on ties for smooth AI motion
+    const turnPenalty = dir === state.direction ? 0 : 0.05;
+    const score = distanceToFood(nextHead, state.food) + turnPenalty;
+    if (score < bestScore) {
+      bestScore = score;
+      bestDirection = dir;
+    }
+  }
+
+  return bestDirection;
+}
+
+export function stepSnakeAuto(
+  state: SnakeGameState,
+  randomFn: () => number = Math.random,
+): SnakeGameState {
+  if (state.phase !== "playing") {
+    return state;
+  }
+
+  const autoDir = chooseAutoDirection(state);
+  const head = state.snake[0];
+  const nextHead = advanceHead(head, autoDir);
+  const eatingFood = isPointInFood(nextHead, state.food);
+  const bodyToCheck = eatingFood
+    ? state.snake
+    : state.snake.slice(0, state.snake.length - 1);
+
+  const hitsSelf = bodyToCheck.some(
+    (segment) => segment.x === nextHead.x && segment.y === nextHead.y,
+  );
+
+  if (hitsSelf) {
+    return {
+      ...createInitialSnakeState(),
+      ticks: state.ticks + 1,
+    };
+  }
+
+  // Keep snake length bounded gently during extended loading so it never crowds the board
+  const maxLength = 14;
+  const grownSnake: readonly [GridPoint, ...GridPoint[]] = eatingFood
+    ? [nextHead, ...state.snake]
+    : [nextHead, ...state.snake.slice(0, state.snake.length - 1)];
+  const trimmedSnake: readonly [GridPoint, ...GridPoint[]] =
+    grownSnake.length > maxLength
+      ? [grownSnake[0], ...grownSnake.slice(1, maxLength)]
+      : grownSnake;
+
+  if (!eatingFood) {
+    return {
+      ...state,
+      snake: trimmedSnake,
+      direction: autoDir,
+      queuedDirection: autoDir,
+      ticks: state.ticks + 1,
+    };
+  }
+
+  return {
+    ...state,
+    snake: trimmedSnake,
+    direction: autoDir,
+    queuedDirection: autoDir,
+    food: spawnFood(trimmedSnake, randomFn),
+    foodsEaten: state.foodsEaten + 1,
+    ticks: state.ticks + 1,
+  };
+}

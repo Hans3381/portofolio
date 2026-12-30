@@ -57,7 +57,7 @@ export function Header() {
         data-testid="floating-logo-island"
         data-hidden={isHidden ? "true" : "false"}
         aria-label="Raihan Ata Putra — Home"
-        className={`fixed top-4 left-3 z-40 flex h-[38px] items-center justify-center rounded-full border border-[#4ECDC4]/75 bg-[#0F524E]/90 px-2.5 text-white shadow-[0_14px_40px_rgba(78,205,196,0.34)] backdrop-blur-xl transition-all duration-300 ease-out hover:border-[#4ECDC4] sm:left-6 sm:h-[46px] sm:px-4 lg:left-10 ${
+        className={`fixed top-4 left-3 z-40 flex h-[38px] items-center justify-center rounded-full bg-[#0F524E]/90 px-2.5 text-white backdrop-blur-md transition-all duration-300 ease-out sm:left-6 sm:h-[46px] sm:px-4 lg:left-10 ${
           isHidden
             ? "pointer-events-none -translate-y-24 opacity-0"
             : "pointer-events-auto translate-y-0 opacity-100"
@@ -82,7 +82,7 @@ export function Header() {
         }`}
       >
         <div
-          className={`flex h-[38px] items-center rounded-full border border-[#4ECDC4]/75 bg-[#0F524E]/90 px-3 text-white shadow-[0_14px_40px_rgba(78,205,196,0.34)] backdrop-blur-xl sm:h-[46px] sm:px-7 ${
+          className={`flex h-[38px] items-center rounded-full bg-[#0F524E]/90 px-3 text-white backdrop-blur-md sm:h-[46px] sm:px-7 ${
             isHidden ? "pointer-events-none" : "pointer-events-auto"
           }`}
         >
@@ -124,7 +124,7 @@ export function Header() {
         data-hidden={isHidden ? "true" : "false"}
         role="group"
         aria-label="Language switcher"
-        className={`fixed top-4 right-3 z-40 flex h-[38px] items-center gap-1 rounded-full border border-[#4ECDC4]/75 bg-[#0F524E]/90 p-1 text-white shadow-[0_14px_40px_rgba(78,205,196,0.34)] backdrop-blur-xl transition-all duration-300 ease-out sm:right-6 sm:h-[46px] sm:p-1.5 lg:right-10 ${
+        className={`fixed top-4 right-3 z-40 flex h-[38px] items-center gap-1 rounded-full bg-[#0F524E]/90 p-1 text-white backdrop-blur-md transition-all duration-300 ease-out sm:right-6 sm:h-[46px] sm:p-1.5 lg:right-10 ${
           isHidden
             ? "pointer-events-none -translate-y-24 opacity-0"
             : "pointer-events-auto translate-y-0 opacity-100"

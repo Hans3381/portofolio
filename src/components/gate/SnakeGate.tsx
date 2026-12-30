@@ -1,21 +1,26 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import {
+  isHeroReady,
+  setGateBlocking,
+  subscribeHeroReady,
+} from "@/lib/heroReady";
 import {
   type ColumnNumber,
   createInitialSnakeState,
-  type Direction,
   FOOD_SIZE,
   GRID_COLUMNS,
   GRID_ROWS,
-  queueDirection,
   type SnakeGameState,
-  stepSnake,
+  stepSnakeAuto,
 } from "@/lib/snakeGame";
 
-const TICK_INTERVAL_MS = 135;
-const UNBLUR_DURATION_MS = 600;
+const TICK_INTERVAL_MS = 120;
+const MIN_LOADING_MS = 1800;
+const MAX_LOADING_MS = 5000;
+const UNBLUR_DURATION_MS = 520;
 const FADE_SWEEP_DURATION_MS = 1200;
 
 type RevealStage = "playing" | "unblurring" | "sweeping" | "done";
@@ -64,6 +69,21 @@ const PLAYFIELD_CELLS: readonly { readonly x: number; readonly y: number }[] =
     Array.from({ length: GRID_COLUMNS }, (_, x) => ({ x, y })),
   ).flat();
 
+// Prebuilt once outside component so React skips diffing 216 dot nodes on every snake tick
+const STATIC_DOT_GRID = PLAYFIELD_CELLS.map((cell) => (
+  <div
+    key={`dot-${cell.x}-${cell.y}`}
+    data-testid="playfield-dot"
+    style={{
+      gridColumnStart: cell.x + 1,
+      gridRowStart: cell.y + 1,
+    }}
+    className="pointer-events-none flex items-center justify-center"
+  >
+    <span className="h-[3px] w-[3px] rounded-full bg-black/15 sm:h-1 sm:w-1" />
+  </div>
+));
+
 export function SnakeGate() {
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -72,77 +92,97 @@ export function SnakeGate() {
     createInitialSnakeState(),
   );
   const [revealStage, setRevealStage] = useState<RevealStage>("playing");
-  const touchStartRef = useRef<{ readonly x: number; readonly y: number } | null>(
-    null,
-  );
 
   const isEnabled = isHome && !initiallySkipped && revealStage !== "done";
+  const isBlockingBehind =
+    isEnabled && (revealStage === "playing" || revealStage === "unblurring");
 
-  const handleDirectionInput = useCallback((direction: Direction) => {
-    setGameState((prev) => queueDirection(prev, direction));
-  }, []);
-
+  // Inform Hero WebGL2 renderer to pause heavy per-frame loop while fully covered
   useEffect(() => {
-    if (!isEnabled || gameState.phase !== "playing") {
+    setGateBlocking(isBlockingBehind);
+    return () => {
+      setGateBlocking(false);
+    };
+  }, [isBlockingBehind]);
+
+  // Auto-play snake loop as living decoration while Hero assets & fonts preload
+  useEffect(() => {
+    if (!isEnabled || revealStage !== "playing") {
       return;
     }
 
     const intervalId = window.setInterval(() => {
-      setGameState((prev) => {
-        const next = stepSnake(prev);
-        if (prev.phase === "playing" && next.phase === "frozen-fase2") {
-          setRevealStage("unblurring");
-        }
-        return next;
-      });
+      setGameState((prev) => stepSnakeAuto(prev));
     }, TICK_INTERVAL_MS);
 
     return () => {
       window.clearInterval(intervalId);
     };
-  }, [isEnabled, gameState.phase]);
+  }, [isEnabled, revealStage]);
 
+  // Async readiness coordinator: wait for Hero WebGL warmup + fonts + min display time (with safety timeout)
   useEffect(() => {
-    if (!isEnabled || gameState.phase !== "playing") {
-      return;
+    if (!isEnabled || revealStage !== "playing") {
+      return undefined;
     }
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      switch (event.key) {
-        case "ArrowUp":
-        case "w":
-        case "W":
-          event.preventDefault();
-          handleDirectionInput("UP");
-          break;
-        case "ArrowDown":
-        case "s":
-        case "S":
-          event.preventDefault();
-          handleDirectionInput("DOWN");
-          break;
-        case "ArrowLeft":
-        case "a":
-        case "A":
-          event.preventDefault();
-          handleDirectionInput("LEFT");
-          break;
-        case "ArrowRight":
-        case "d":
-        case "D":
-          event.preventDefault();
-          handleDirectionInput("RIGHT");
-          break;
-        default:
-          break;
+    const reduceMotion =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    let heroDone = isHeroReady();
+    let fontsDone = false;
+    let minDone = false;
+    let settled = false;
+
+    const triggerReveal = () => {
+      if (settled) return;
+      settled = true;
+      setRevealStage(reduceMotion ? "done" : "unblurring");
+    };
+
+    const tryFinish = () => {
+      if (heroDone && fontsDone && minDone) {
+        triggerReveal();
       }
     };
 
-    window.addEventListener("keydown", onKeyDown);
+    const unsubHero = subscribeHeroReady(() => {
+      heroDone = true;
+      tryFinish();
+    });
+
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(
+        () => {
+          fontsDone = true;
+          tryFinish();
+        },
+        () => {
+          fontsDone = true;
+          tryFinish();
+        },
+      );
+    } else {
+      fontsDone = true;
+    }
+
+    const minTimer = window.setTimeout(
+      () => {
+        minDone = true;
+        tryFinish();
+      },
+      reduceMotion ? 160 : MIN_LOADING_MS,
+    );
+
+    const safetyTimer = window.setTimeout(triggerReveal, MAX_LOADING_MS);
+
+    tryFinish();
+
     return () => {
-      window.removeEventListener("keydown", onKeyDown);
+      unsubHero();
+      window.clearTimeout(minTimer);
+      window.clearTimeout(safetyTimer);
     };
-  }, [isEnabled, gameState.phase, handleDirectionInput]);
+  }, [isEnabled, revealStage]);
 
   useEffect(() => {
     if (!isEnabled) {
@@ -150,14 +190,9 @@ export function SnakeGate() {
     }
 
     if (revealStage === "unblurring") {
-      const reduceMotion =
-        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-      const timer = window.setTimeout(
-        () => {
-          setRevealStage(reduceMotion ? "done" : "sweeping");
-        },
-        reduceMotion ? 120 : UNBLUR_DURATION_MS,
-      );
+      const timer = window.setTimeout(() => {
+        setRevealStage("sweeping");
+      }, UNBLUR_DURATION_MS);
       return () => {
         window.clearTimeout(timer);
       };
@@ -184,9 +219,9 @@ export function SnakeGate() {
 
   return (
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Snake Entry Game"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading portfolio"
       data-phase={gameState.phase}
       data-reveal-stage={revealStage}
       data-foods-eaten={gameState.foodsEaten}
@@ -212,16 +247,18 @@ export function SnakeGate() {
         </>
       ) : null}
 
-      {/* FigCraft Group 2: 4 columns x 3 rows white rectangles */}
+      {/* FigCraft Group 2: 4 columns x 3 rows white rectangles (isolated GPU layer so snake ticks don't re-blur) */}
       <div
         aria-hidden="true"
         data-group="Group 2"
         style={{
+          transform: "translateZ(0)",
+          willChange: "filter",
           transitionProperty: "filter",
           transitionDuration: `${UNBLUR_DURATION_MS}ms`,
           transitionTimingFunction: "linear",
         }}
-        className={`pointer-events-none absolute inset-0 ${
+        className={`pointer-events-none absolute inset-0 contain-strict ${
           isSweeping
             ? "gate-board-fade-out z-20"
             : isBlurred
@@ -248,33 +285,14 @@ export function SnakeGate() {
       {/* FigCraft Group 3: exact bounds of the 2 middle rectangles (col 2 & col 3, row 1) */}
       <div
         data-group="Group 3"
-        onTouchStart={(e) => {
-          const touch = e.touches[0];
-          if (touch) {
-            touchStartRef.current = { x: touch.clientX, y: touch.clientY };
-          }
-        }}
-        onTouchEnd={(e) => {
-          const start = touchStartRef.current;
-          const touch = e.changedTouches[0];
-          touchStartRef.current = null;
-          if (!start || !touch) return;
-          const dx = touch.clientX - start.x;
-          const dy = touch.clientY - start.y;
-          if (Math.abs(dx) < 16 && Math.abs(dy) < 16) return;
-          if (Math.abs(dx) > Math.abs(dy)) {
-            handleDirectionInput(dx > 0 ? "RIGHT" : "LEFT");
-          } else {
-            handleDirectionInput(dy > 0 ? "DOWN" : "UP");
-          }
-        }}
+        aria-hidden="true"
         style={{
           left: "25.3%",
           top: "33.91%",
           width: "49.4%",
           height: "32.18%",
         }}
-        className={`absolute overflow-hidden rounded-[20px] border-[5px] border-black bg-white shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] sm:border-[7px] ${
+        className={`pointer-events-none absolute overflow-hidden rounded-[20px] border-[5px] border-black bg-white shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] sm:border-[7px] ${
           isSweeping ? "gate-board-fade-out z-20" : "z-10"
         }`}
       >
@@ -287,19 +305,7 @@ export function SnakeGate() {
           }}
         >
           {/* Subtle dot-dot grid markers inside snake area */}
-          {PLAYFIELD_CELLS.map((cell) => (
-            <div
-              key={`dot-${cell.x}-${cell.y}`}
-              data-testid="playfield-dot"
-              style={{
-                gridColumnStart: cell.x + 1,
-                gridRowStart: cell.y + 1,
-              }}
-              className="pointer-events-none flex items-center justify-center"
-            >
-              <span className="h-[3px] w-[3px] rounded-full bg-black/15 sm:h-1 sm:w-1" />
-            </div>
-          ))}
+          {STATIC_DOT_GRID}
 
           {gameState.snake.map((segment, idx) => (
             <div
@@ -313,24 +319,39 @@ export function SnakeGate() {
             />
           ))}
 
-          {gameState.phase === "playing" ? (
-            <div
-              data-testid="snake-food"
-              style={{
-                gridColumn: `${gameState.food.x + 1} / span ${FOOD_SIZE}`,
-                gridRow: `${gameState.food.y + 1} / span ${FOOD_SIZE}`,
-              }}
-              className="z-10 flex items-center justify-center rounded-[10px] border-2 border-black bg-[#4ECDC4]"
+          <div
+            data-testid="snake-food"
+            style={{
+              gridColumn: `${gameState.food.x + 1} / span ${FOOD_SIZE}`,
+              gridRow: `${gameState.food.y + 1} / span ${FOOD_SIZE}`,
+            }}
+            className="z-10 flex items-center justify-center rounded-[10px] border-2 border-black bg-[#4ECDC4]"
+          >
+            <span
+              aria-hidden="true"
+              className="select-none text-2xl leading-none sm:text-4xl md:text-5xl"
             >
-              <span
-                aria-hidden="true"
-                className="select-none text-2xl leading-none sm:text-4xl md:text-5xl"
-              >
-                🗿
-              </span>
-            </div>
-          ) : null}
+              🗿
+            </span>
+          </div>
         </div>
+      </div>
+
+      {/* Sharp animated Loading... text below the snake board */}
+      <div
+        style={{ top: "68.5%" }}
+        className={`pointer-events-none absolute inset-x-0 z-20 flex items-center justify-center ${
+          isSweeping ? "gate-board-fade-out" : ""
+        }`}
+      >
+        <p className="mt-5 font-mono text-sm font-semibold tracking-[0.28em] text-[#030304] uppercase sm:text-base">
+          Loading
+          <span aria-hidden="true" className="ml-1 inline-flex">
+            <span className="loading-dot">.</span>
+            <span className="loading-dot loading-dot-2">.</span>
+            <span className="loading-dot loading-dot-3">.</span>
+          </span>
+        </p>
       </div>
     </div>
   );

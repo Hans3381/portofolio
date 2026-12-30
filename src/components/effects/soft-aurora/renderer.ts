@@ -50,12 +50,18 @@ export function createSoftAuroraRenderer({
   let lost = false;
   let resizePending = false;
 
+  const isLowCore =
+    typeof navigator !== "undefined" &&
+    typeof navigator.hardwareConcurrency === "number" &&
+    navigator.hardwareConcurrency <= 4;
+
   const applyResize = () => {
     const s = settingsRef.current;
     const rect = container.getBoundingClientRect();
     const cssWidth = Math.max(1, rect.width);
     const cssHeight = Math.max(1, rect.height);
-    const ratio = clamp(0.35 + 0.04 * s.noiseFrequency * s.scale, 0.5, 1);
+    const maxRatio = isLowCore ? 0.65 : 0.85;
+    const ratio = clamp(0.35 + 0.04 * s.noiseFrequency * s.scale, 0.5, maxRatio);
     const width = Math.max(1, Math.round(cssWidth * ratio));
     const height = Math.max(1, Math.round(cssHeight * ratio));
     if (canvas.width !== width || canvas.height !== height) {

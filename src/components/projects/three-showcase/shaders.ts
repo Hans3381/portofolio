@@ -17,7 +17,7 @@ uniform float uTime;
 uniform vec2 uMouse;
 varying vec2 vUv;
 
-vec4 sampleStripBlurred(vec2 uv, float blurRadius, float rgbSplit) {
+vec4 sampleStripBlurred(vec2 uv, float blurRadius) {
   if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
     return vec4(0.0);
   }
@@ -34,12 +34,7 @@ vec4 sampleStripBlurred(vec2 uv, float blurRadius, float rgbSplit) {
     vec2 off = vec2(fi * blurRadius, fi * blurRadius * 0.28);
     vec2 suv = clamp(uv + off, vec2(0.001), vec2(0.999));
 
-    float r = texture2D(uStrip, clamp(suv + vec2(rgbSplit, 0.0), vec2(0.001), vec2(0.999))).r;
-    float g = texture2D(uStrip, suv).g;
-    float b = texture2D(uStrip, clamp(suv - vec2(rgbSplit, 0.0), vec2(0.001), vec2(0.999))).b;
-    float a = texture2D(uStrip, suv).a;
-
-    acc += vec4(r, g, b, a) * w;
+    acc += texture2D(uStrip, suv) * w;
     total += w;
   }
   return acc / max(total, 1e-4);
@@ -73,9 +68,8 @@ void main() {
   // Sharp central focal eye, dreamy fog-eye blur on outer left/right wings
   float wingFactor = smoothstep(0.42, 0.96, abs(rx));
   float blurRadius = wingFactor * 0.028;
-  float rgbSplit = wingFactor * 0.0025;
 
-  vec4 col = sampleStripBlurred(vec2(stripU, stripV), blurRadius, rgbSplit);
+  vec4 col = sampleStripBlurred(vec2(stripU, stripV), blurRadius);
 
   float edgeRim = smoothstep(0.84, 0.99, edgeDist) * (1.0 - wingFactor * 0.7);
   col.rgb += vec3(0.306, 0.804, 0.769) * edgeRim * 0.18;

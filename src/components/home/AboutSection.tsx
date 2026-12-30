@@ -39,7 +39,7 @@ export function AboutSection() {
             key={`${locale}-about-bio`}
             text={copy.bio}
             variant="embedded"
-            textClassName="font-display text-2xl font-medium leading-[1.32] tracking-[-0.02em] text-white sm:text-3xl md:text-[2.15rem] lg:text-[2.45rem]"
+            textClassName="font-display text-2xl font-normal leading-[1.32] tracking-[-0.02em] text-white sm:text-3xl md:text-[2.15rem] lg:text-[2.45rem]"
           />
         </div>
       </div>

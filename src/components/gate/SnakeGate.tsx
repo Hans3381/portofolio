@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   type ColumnNumber,
@@ -64,6 +65,9 @@ const PLAYFIELD_CELLS: readonly { readonly x: number; readonly y: number }[] =
   ).flat();
 
 export function SnakeGate() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [initiallySkipped] = useState(() => pathname !== "/");
   const [gameState, setGameState] = useState<SnakeGameState>(() =>
     createInitialSnakeState(),
   );
@@ -72,12 +76,14 @@ export function SnakeGate() {
     null,
   );
 
+  const isEnabled = isHome && !initiallySkipped && revealStage !== "done";
+
   const handleDirectionInput = useCallback((direction: Direction) => {
     setGameState((prev) => queueDirection(prev, direction));
   }, []);
 
   useEffect(() => {
-    if (gameState.phase !== "playing") {
+    if (!isEnabled || gameState.phase !== "playing") {
       return;
     }
 
@@ -94,10 +100,10 @@ export function SnakeGate() {
     return () => {
       window.clearInterval(intervalId);
     };
-  }, [gameState.phase]);
+  }, [isEnabled, gameState.phase]);
 
   useEffect(() => {
-    if (gameState.phase !== "playing") {
+    if (!isEnabled || gameState.phase !== "playing") {
       return;
     }
 
@@ -136,9 +142,13 @@ export function SnakeGate() {
     return () => {
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [gameState.phase, handleDirectionInput]);
+  }, [isEnabled, gameState.phase, handleDirectionInput]);
 
   useEffect(() => {
+    if (!isEnabled) {
+      return undefined;
+    }
+
     if (revealStage === "unblurring") {
       const reduceMotion =
         window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -163,9 +173,9 @@ export function SnakeGate() {
     }
 
     return undefined;
-  }, [revealStage]);
+  }, [isEnabled, revealStage]);
 
-  if (revealStage === "done") {
+  if (!isEnabled) {
     return null;
   }
 

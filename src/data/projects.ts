@@ -30,7 +30,7 @@ export const PROJECTS = [
     summary:
       "Fore.Mag flips the spreadsheet feel of typical automotive databases into a high-contrast dark-mode digital magazine pairing Swiss editorial layout with spatial motion and self-hosted Debian infrastructure.",
     heroMotif: "beam-descent",
-    heroImageSrc: "/images/foremag/hero.png",
+    heroImageSrc: "/images/foremag/hero.webp",
     heroFigureLabel: "FORE.MAG",
     chapters: [
       {
@@ -104,7 +104,7 @@ export const PROJECTS = [
         id: "foremag-2",
         aspect: "wide",
         motif: "stepped-void",
-        imageSrc: "/images/foremag/02-foremeg.png",
+        imageSrc: "/images/foremag/02-foremeg.webp",
         figureLabel: "SPATIAL MOTION & INTERACTIONS",
         caption:
           "Cinematic blur reveals, text-scramble hover cues, and 3D spatial accents.",
@@ -125,7 +125,7 @@ export const PROJECTS = [
     summary:
       "Niskala: The Chosen Bloodline is a 3D survival-horror action-adventure in Unreal Engine 5 that modernizes Javanese heritage and the Ramayana epic, transforming Aksara Jawa and Wayang lore into atmospheric environmental puzzles across four chapters.",
     heroMotif: "stepped-void",
-    heroImageSrc: "/images/niskala/hero.jpeg",
+    heroImageSrc: "/images/niskala/hero.webp",
     heroFigureLabel: "NISKALA",
     chapters: [
       {
@@ -171,7 +171,7 @@ export const PROJECTS = [
         id: "niskala-1",
         aspect: "wide",
         motif: "stepped-void",
-        imageSrc: "/images/niskala/01-niskala.jpeg",
+        imageSrc: "/images/niskala/01-niskala.webp",
         figureLabel: "PUZZLE SYSTEM",
         caption:
           "Interactive Aksara Jawa environmental puzzle powered by Unreal Engine 5 Blueprints.",
@@ -209,7 +209,7 @@ export const PROJECTS = [
     summary:
       "Poly & Olly: The Missing Pages is a 3D local co-op puzzle-platformer built in Unity 6 to help elementary students learn geometry across five chapters, turning 2D and 3D math concepts into playful, collaborative puzzles.",
     heroMotif: "horizon-eclipse",
-    heroImageSrc: "/images/poly-and-olly/hero.png",
+    heroImageSrc: "/images/poly-and-olly/hero.webp",
     heroFigureLabel: "POLY & OLLY",
     chapters: [
       {
@@ -255,7 +255,7 @@ export const PROJECTS = [
         id: "poly-olly-1",
         aspect: "wide",
         motif: "horizon-eclipse",
-        imageSrc: "/images/poly-and-olly/01-poly-and-olly.png",
+        imageSrc: "/images/poly-and-olly/01-poly-and-olly.webp",
         figureLabel: "CO-OP GAMEPLAY & VFX",
         caption:
           "Dynamic split-screen co-op camera, interactive puzzle UI, and papercraft VFX in action.",
@@ -264,7 +264,7 @@ export const PROJECTS = [
         id: "poly-olly-2",
         aspect: "wide",
         motif: "inverted-prism",
-        imageSrc: "/images/poly-and-olly/02-poly-and-olly.png",
+        imageSrc: "/images/poly-and-olly/02-poly-and-olly.webp",
         figureLabel: "UNITY 6 WORKFLOW",
         caption:
           "Scene layout and asset workflow inside Unity 6 (URP) optimized for smooth co-op play.",
@@ -285,7 +285,7 @@ export const PROJECTS = [
     summary:
       "Crowdfunding Cerdas is a 3D educational animation produced in Blender to introduce crowdfunding concepts alongside digital and social literacy, demonstrating clean 3D asset production, environment staging, and cinematic lighting.",
     heroMotif: "inverted-prism",
-    heroImageSrc: "/images/crowdfunding-cerdas/hero.png",
+    heroImageSrc: "/images/crowdfunding-cerdas/hero.webp",
     heroFigureLabel: "CROWDFUNDING CERDAS",
     chapters: [
       {
@@ -331,7 +331,7 @@ export const PROJECTS = [
         id: "crowdfunding-1",
         aspect: "wide",
         motif: "inverted-prism",
-        imageSrc: "/images/crowdfunding-cerdas/01-crowdfunding.png",
+        imageSrc: "/images/crowdfunding-cerdas/01-crowdfunding.webp",
         figureLabel: "BLENDER WORKSPACE",
         caption:
           "3D environment, props, and character animation workspace inside Blender.",
@@ -340,7 +340,7 @@ export const PROJECTS = [
         id: "crowdfunding-2",
         aspect: "wide",
         motif: "beam-descent",
-        imageSrc: "/images/crowdfunding-cerdas/02-crowdfunding.png",
+        imageSrc: "/images/crowdfunding-cerdas/02-crowdfunding.webp",
         figureLabel: "LIGHTING & COMPOSITION",
         caption:
           "Final lit shot highlighting scene composition and storytelling clarity.",

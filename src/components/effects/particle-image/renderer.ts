@@ -122,6 +122,10 @@ export function createParticleImageRenderer({
   let width = 1;
   let height = 1;
   let dpr = 1;
+  let halfScaleX = 0.9;
+  let halfScaleY = 0.9;
+  let offsetX = 0;
+  let offsetY = -0.1;
   let time = 0;
   let assemble = stateRef.current.assembled ? 1 : 0;
   let pointerX = 0;
@@ -136,11 +140,42 @@ export function createParticleImageRenderer({
   let pageVisible = document.visibilityState !== "hidden";
   let lost = false;
 
+  const isLowCore =
+    typeof navigator !== "undefined" &&
+    typeof navigator.hardwareConcurrency === "number" &&
+    navigator.hardwareConcurrency <= 4;
+
+  const updateAnchorMetrics = () => {
+    const canvasRect = container.getBoundingClientRect();
+    width = Math.max(1, canvasRect.width);
+    height = Math.max(1, canvasRect.height);
+
+    const anchorEl = anchorRef?.current;
+    if (anchorEl) {
+      const anchorRect = anchorEl.getBoundingClientRect();
+      if (anchorRect.width > 0 && anchorRect.height > 0) {
+        halfScaleX = anchorRect.width / width;
+        halfScaleY = anchorRect.height / height;
+        const centerX = anchorRect.left + anchorRect.width / 2;
+        const centerY = anchorRect.top + anchorRect.height / 2;
+        offsetX = ((centerX - canvasRect.left) / width) * 2 - 1;
+        offsetY = 1 - ((centerY - canvasRect.top) / height) * 2;
+        return;
+      }
+    }
+
+    halfScaleX = Math.min(height * 0.9, width * 0.9) / width;
+    halfScaleY = Math.min(height * 0.9, width * 0.9) / height;
+    offsetX = 0;
+    offsetY = -1 + halfScaleY;
+  };
+
   const resize = () => {
-    const rect = container.getBoundingClientRect();
-    width = Math.max(1, rect.width);
-    height = Math.max(1, rect.height);
-    dpr = Math.min(window.devicePixelRatio || 1, stateRef.current.dpr);
+    updateAnchorMetrics();
+    const maxDpr = isLowCore
+      ? Math.min(stateRef.current.dpr, 1.25)
+      : Math.min(stateRef.current.dpr, 1.5);
+    dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     const pxW = Math.max(1, Math.round(width * dpr));
     const pxH = Math.max(1, Math.round(height * dpr));
     if (canvas.width !== pxW || canvas.height !== pxH) {
@@ -189,13 +224,17 @@ export function createParticleImageRenderer({
 
   const intersection = new IntersectionObserver((entries) => {
     visible = entries.some((entry) => entry.isIntersecting);
-    if (visible && !rafId && !lost && pageVisible) {
-      lastNow = performance.now();
-      rafId = requestAnimationFrame(render);
+    if (visible) {
+      updateAnchorMetrics();
+      if (!rafId && !lost && pageVisible) {
+        lastNow = performance.now();
+        rafId = requestAnimationFrame(render);
+      }
     }
   });
   intersection.observe(container);
 
+  window.addEventListener("scroll", updateAnchorMetrics, { passive: true });
   window.addEventListener("pointermove", onPointerMove, { passive: true });
   document.documentElement.addEventListener("pointerleave", onPointerLeave);
   canvas.addEventListener("webglcontextlost", onContextLost);
@@ -228,27 +267,7 @@ export function createParticleImageRenderer({
     const targetActive = s.cursorInteraction && pointerInside ? 1 : 0;
     pointerActive += (targetActive - pointerActive) * (1 - Math.exp(-dt * 7));
 
-    // Posisi & ukuran foto mengikuti elemen anchorRef supaya kanvas partikel bisa diperluas
-    // bebas ke atas/bawah/kiri/kanan tanpa menggeser foto saat hover
-    let halfScaleX = Math.min(height * 0.9, width * 0.9) / width;
-    let halfScaleY = Math.min(height * 0.9, width * 0.9) / height;
-    let offsetX = 0;
-    let offsetY = -1 + halfScaleY;
-
-    const anchorEl = anchorRef?.current;
-    if (anchorEl) {
-      const canvasRect = container.getBoundingClientRect();
-      const anchorRect = anchorEl.getBoundingClientRect();
-      if (canvasRect.width > 0 && canvasRect.height > 0 && anchorRect.width > 0 && anchorRect.height > 0) {
-        halfScaleX = anchorRect.width / canvasRect.width;
-        halfScaleY = anchorRect.height / canvasRect.height;
-        const centerX = anchorRect.left + anchorRect.width / 2;
-        const centerY = anchorRect.top + anchorRect.height / 2;
-        offsetX = ((centerX - canvasRect.left) / canvasRect.width) * 2 - 1;
-        offsetY = 1 - ((centerY - canvasRect.top) / canvasRect.height) * 2;
-      }
-    }
-
+    // Metrics di-cache di resize/scroll agar loop render tidak memicu layout reflow tiap frame
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -278,6 +297,7 @@ export function createParticleImageRenderer({
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       intersection.disconnect();
+      window.removeEventListener("scroll", updateAnchorMetrics);
       window.removeEventListener("pointermove", onPointerMove);
       document.documentElement.removeEventListener(
         "pointerleave",

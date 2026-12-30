@@ -106,7 +106,7 @@ export function InteractivePortraitStage({
           className="absolute top-[-220px] bottom-[-180px] left-[-120%] w-[340%] sm:left-[-160%] sm:w-[420%]"
         >
           <ParticleImage
-            image="/images/raihan-portrait.jpg"
+            image="/images/raihan-portrait.webp"
             assembled={isHovered}
             anchorRef={portraitAnchorRef}
             // Persentase tinggi bagian bawah foto yang tetap menjadi partikel saat hover (0.1 = 10%)
@@ -136,7 +136,7 @@ export function InteractivePortraitStage({
           }}
         >
           <Image
-            src="/images/raihan-portrait.jpg"
+            src="/images/raihan-portrait.webp"
             alt="Portrait of Raihan Ata Putra"
             fill
             priority

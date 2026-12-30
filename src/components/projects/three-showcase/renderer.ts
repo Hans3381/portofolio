@@ -40,7 +40,7 @@ export function createShowcaseRenderer({
   let renderer: THREE.WebGLRenderer;
   try {
     renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: false,
       alpha: true,
       powerPreference: "high-performance",
     });
@@ -48,7 +48,12 @@ export function createShowcaseRenderer({
     return null;
   }
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const isLowCore =
+    typeof navigator !== "undefined" &&
+    typeof navigator.hardwareConcurrency === "number" &&
+    navigator.hardwareConcurrency <= 4;
+  const maxDpr = isLowCore ? 1.25 : 1.5;
+  const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
   renderer.setPixelRatio(dpr);
   renderer.setClearColor(0x000000, 0);
 
@@ -58,11 +63,24 @@ export function createShowcaseRenderer({
   container.innerHTML = "";
   container.appendChild(renderer.domElement);
 
-  const stripTarget = new THREE.WebGLRenderTarget(2048, 840, {
-    minFilter: THREE.LinearFilter,
-    magFilter: THREE.LinearFilter,
-    format: THREE.RGBAFormat,
-  });
+  const computeStripSize = (viewW: number) => {
+    const rawW = Math.round(viewW * dpr * 1.15);
+    const maxW = isLowCore ? 1280 : 2048;
+    const targetW = Math.max(1024, Math.min(maxW, Math.round(rawW / 64) * 64));
+    const targetH = Math.max(420, Math.round(targetW / 2.44));
+    return { targetW, targetH };
+  };
+
+  const initialStrip = computeStripSize(width);
+  const stripTarget = new THREE.WebGLRenderTarget(
+    initialStrip.targetW,
+    initialStrip.targetH,
+    {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      format: THREE.RGBAFormat,
+    },
+  );
   const stripScene = new THREE.Scene();
   const stripCam = new THREE.PerspectiveCamera(26, 2.44, 0.1, 20);
   stripCam.position.z = 2.15;
@@ -123,16 +141,57 @@ export function createShowcaseRenderer({
   let dragStartX: number | null = null;
   let dragMoved = false;
   let rafId = 0;
+  let isVisible = true;
+  let isPageVisible = document.visibilityState !== "hidden";
+
+  const scheduleFrame = () => {
+    if (disposed || rafId || !isVisible || !isPageVisible) return;
+    lastNow = null;
+    rafId = window.requestAnimationFrame(animate);
+  };
 
   const handleResize = () => {
     const w = Math.max(1, container.clientWidth);
     const h = Math.max(1, container.clientHeight);
     postUniforms.uAspect.value = w / h;
     renderer.setSize(w, h);
+    const nextStrip = computeStripSize(w);
+    if (
+      stripTarget.width !== nextStrip.targetW ||
+      stripTarget.height !== nextStrip.targetH
+    ) {
+      stripTarget.setSize(nextStrip.targetW, nextStrip.targetH);
+    }
+    scheduleFrame();
   };
 
   const resizeObserver = new ResizeObserver(handleResize);
   resizeObserver.observe(container);
+
+  const intersection = new IntersectionObserver(
+    (entries) => {
+      isVisible = entries.some((entry) => entry.isIntersecting);
+      if (isVisible) {
+        scheduleFrame();
+      } else if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    },
+    { rootMargin: "200px 0px" },
+  );
+  intersection.observe(container);
+
+  const onVisibilityChange = () => {
+    isPageVisible = document.visibilityState !== "hidden";
+    if (isPageVisible) {
+      scheduleFrame();
+    } else if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  };
+  document.addEventListener("visibilitychange", onVisibilityChange);
 
   const hitClassify = (clientX: number, clientY: number) => {
     const rect = container.getBoundingClientRect();
@@ -248,6 +307,8 @@ export function createShowcaseRenderer({
   let lastNow: number | null = null;
 
   const animate = (now: number) => {
+    rafId = 0;
+    if (disposed || !isVisible || !isPageVisible) return;
     if (startTime === null) startTime = now;
     if (lastNow === null) lastNow = now;
     const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
@@ -329,6 +390,8 @@ export function createShowcaseRenderer({
       disposed = true;
       window.cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
+      intersection.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       container.removeEventListener("pointermove", onPointerMove);
       container.removeEventListener("pointerdown", onPointerDown);
       container.removeEventListener("wheel", onWheel);

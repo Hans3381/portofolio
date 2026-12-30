@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Suspense } from "react";
 import { AtmosphereBeam } from "@/components/effects/AtmosphereBeam";
 import { GrainOverlay } from "@/components/effects/GrainOverlay";
 import { SnakeGate } from "@/components/gate/SnakeGate";
@@ -49,7 +50,9 @@ export default function RootLayout({
       <body className="relative flex min-h-full flex-col bg-[var(--bg-void)] text-[var(--text-alabaster)]">
         <LanguageProvider>
           <SmoothScroll />
-          <SnakeGate />
+          <Suspense fallback={null}>
+            <SnakeGate />
+          </Suspense>
           <AtmosphereBeam />
           <GrainOverlay />
           <CornerOverlay />
